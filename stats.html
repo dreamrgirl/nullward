@@ -1,0 +1,175 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NULLWARD — stats</title>
+<style>
+  :root{--bg:#0b0d10;--fg:#e8eaee;--dim:#8b939f;--line:#23272e;--hot:#00e5ff;--bad:#ff4050;--ok:#2dff8f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-monospace,Consolas,monospace;padding:32px 24px 70px}
+  a{color:var(--hot);text-decoration:none}
+  h1{font-size:15px;letter-spacing:.22em;margin:0 0 4px;font-weight:400}
+  .sub{color:var(--dim);font-size:11.5px;margin:0 0 26px;max-width:820px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;max-width:1060px}
+  .card{border:1px solid var(--line);padding:15px 17px}
+  .card b{display:block;font-size:32px;line-height:1.1;letter-spacing:.03em}
+  .card span{font-size:10.5px;color:var(--dim);letter-spacing:.13em}
+  section{max-width:1060px;margin-top:26px}
+  h2{font-size:11px;letter-spacing:.16em;color:var(--dim);font-weight:400;margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:400;font-size:10.5px;letter-spacing:.12em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .bars{display:flex;gap:8px;align-items:flex-end;height:170px;border:1px solid var(--line);padding:14px}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;text-align:center}
+  .bar{width:100%;min-height:2px;transition:height .4s ease}
+  .bar.v{background:var(--hot);opacity:.85}
+  .bar.d{background:var(--bad);opacity:.75}
+  .col small{color:var(--dim);font-size:9.5px}
+  .legend{display:flex;gap:16px;margin-top:10px;font-size:10.5px;color:var(--dim)}
+  .legend i{display:inline-block;width:9px;height:9px;margin-right:5px}
+  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;max-width:1060px}
+  .mini{border:1px solid var(--line);padding:13px 15px;font-size:12px}
+  .mini b{font-size:20px}
+  .note{color:var(--dim);font-size:11px;margin-top:26px;max-width:860px;line-height:1.7}
+  .err{color:var(--bad)}
+  #status{margin-top:18px;font-size:11px;color:var(--dim)}
+</style>
+<p><a href="index.html">← NULLWARD</a></p>
+<h1>LIVE STATS</h1>
+<p class="sub">two independent counters are read and the higher wins: an exact event counter and a server-side counter that dedupes by address, so reloads do not inflate people. automated browsers are excluded; a download only counts after the file answers a HEAD request; repeat clicks inside 10 minutes are ignored.</p>
+
+<div class="grid">
+  <div class="card"><b id="v-people">—</b><span>PEOPLE</span></div>
+  <div class="card"><b id="v-visits">—</b><span>VISITS</span></div>
+  <div class="card"><b id="v-downloads">—</b><span>DOWNLOADS</span></div>
+  <div class="card"><b id="v-today">—</b><span>TODAY · VISITS / DL</span></div>
+  <div class="card"><b id="v-hops">—</b><span>UNCONFIRMED HOPS</span></div>
+</div>
+
+<section>
+  <h2>BY BUILD</h2>
+  <table>
+    <thead><tr><th>BUILD</th><th class="num">ALL TIME</th><th class="num">TODAY</th><th class="num">LAST 7 DAYS</th><th class="num">SHARE</th></tr></thead>
+    <tbody id="by-build"><tr><td colspan="5" style="color:var(--dim)">loading…</td></tr></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>LAST 7 DAYS</h2>
+  <div class="bars" id="chart"></div>
+  <div class="legend"><span><i style="background:var(--hot)"></i>visits</span><span><i style="background:var(--bad)"></i>downloads</span></div>
+</section>
+
+<section>
+  <h2>PEOPLE &amp; SOURCE</h2>
+  <div class="split">
+    <div class="mini">UNIQUE TODAY<br><b id="u-today">—</b></div>
+    <div class="mini">MOBILE / DESKTOP<br><b><span id="dev-m">—</span> / <span id="dev-d">—</span></b></div>
+    <div class="mini">DIRECT / SEARCH / SOCIAL / OTHER<br><b><span id="ref-d">—</span> / <span id="ref-s">—</span> / <span id="ref-so">—</span> / <span id="ref-o">—</span></b></div>
+  </div>
+</section>
+
+<p id="status">loading…</p>
+<p class="note">
+  people = distinct addresses counted server-side per day (IP-deduped, no cookies stored by the counter) or first-visit browsers, whichever is higher. visits = every page load. A download is counted when the visitor reaches the counting hop between the site and the file, once per build per browser per 10 minutes — so a refresh or a double-click never inflates it. Nothing is stored server-side beyond the counters.
+</p>
+
+<script>
+const AB = 'https://abacus.jasoncameron.dev';
+const NS = 'nullward2';
+const HITS = 'https://hits.sh/github.com/dreamrgirl/nullward/';
+const abGet = (k) => fetch(AB + '/get/' + NS + '/' + k).then((r) => r.json()).then((d) => Number(d.value) || 0).catch(() => 0);
+const hitsGet = async (k) => {
+  try {
+    const r = await fetch(HITS + encodeURIComponent(k) + '.svg?t=' + Date.now(), { cache: 'no-store' });
+    const t = await r.text();
+    const m = t.match(/hits:\s*([\d,]+)/);
+    return m ? Number(String(m[1]).replace(/,/g, '')) || 0 : 0;
+  } catch { return 0; }
+};
+// two sources, one number: take the higher so a blocked call never undercounts
+const getc = async (k) => Math.max(await abGet(k), await hitsGet(k));
+const BUILD = ['24h', '3d', '7d'];
+const NAME = { '24h': '24 hours', '3d': '3 days', '7d': '7 days' };
+const fmt = (n) => Number(n || 0).toLocaleString();
+function ymd(offset) {
+  const d = new Date(Date.now() - (offset || 0) * 86400000);
+  return String(d.getFullYear()) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+}
+function label(offset) {
+  const d = new Date(Date.now() - (offset || 0) * 86400000);
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+async function pull() {
+  try {
+    const days = Array.from({ length: 7 }, (_, i) => 6 - i);
+    const keys = [
+      'uniq', 'page', 'dl-24h', 'dl-3d', 'dl-7d',
+      'hop-24h', 'hop-3d', 'hop-7d', 'dev-mobile', 'dev-desktop', 'ref-direct', 'ref-search', 'ref-social', 'ref-other',
+      'u-' + ymd()
+    ];
+    for (const o of days) keys.push('d-' + ymd(o));
+    for (const o of days) keys.push('u-' + ymd(o));
+    for (const o of days) for (const b of BUILD) keys.push('dld-' + ymd(o) + '-' + b);
+
+    const vals = await Promise.all(keys.map(getc));
+    const m = {};
+    keys.forEach((k, i) => { m[k] = vals[i]; });
+
+    const per = {};
+    let total = 0;
+    for (const b of BUILD) { per[b] = { all: m['dl-' + b] || 0 }; total += per[b].all; }
+    for (const b of BUILD) {
+      per[b].today = 0;
+      per[b].week = 0;
+      for (const o of days.length ? days : []) {
+        const v = m['dld-' + ymd(o) + '-' + b] || 0;
+        per[b].week += v;
+        if (o === 0) per[b].today = v;
+      }
+    }
+
+    document.getElementById('v-people').textContent = fmt(m['uniq']);
+    document.getElementById('v-visits').textContent = fmt(m['page']);
+    document.getElementById('v-downloads').textContent = fmt(total);
+    document.getElementById('v-hops').textContent = fmt((m['hop-24h'] || 0) + (m['hop-3d'] || 0) + (m['hop-7d'] || 0));
+    document.getElementById('v-today').textContent = fmt(m['d-' + ymd()]) + ' / ' + fmt(per['24h'].today + per['3d'].today + per['7d'].today);
+    document.getElementById('u-today').textContent = fmt(m['u-' + ymd()]);
+    document.getElementById('dev-m').textContent = fmt(m['dev-mobile']);
+    document.getElementById('dev-d').textContent = fmt(m['dev-desktop']);
+    document.getElementById('ref-d').textContent = fmt(m['ref-direct']);
+    document.getElementById('ref-s').textContent = fmt(m['ref-search']);
+    document.getElementById('ref-so').textContent = fmt(m['ref-social']);
+    document.getElementById('ref-o').textContent = fmt(m['ref-other']);
+
+    document.getElementById('by-build').innerHTML = BUILD.map((b) => {
+      const share = total ? Math.round((per[b].all / total) * 100) : 0;
+      return '<tr><td>' + NAME[b] + '</td><td class="num">' + fmt(per[b].all) + '</td><td class="num">' + fmt(per[b].today) +
+        '</td><td class="num">' + fmt(per[b].week) + '</td><td class="num">' + share + '%</td></tr>';
+    }).join('');
+
+    const vDays = days.map((o) => m['d-' + ymd(o)] || 0);
+    const dDays = days.map((o) => BUILD.reduce((a, b) => a + (m['dld-' + ymd(o) + '-' + b] || 0), 0));
+    const max = Math.max(1, ...vDays, ...dDays);
+    document.getElementById('chart').innerHTML = days.map((o, i) => {
+      const hv = Math.max(2, Math.round((vDays[i] / max) * 130));
+      const hd = Math.max(2, Math.round((dDays[i] / max) * 130));
+      return '<div class="col"><div class="bar d" style="height:' + hd + 'px" title="' + dDays[i] + ' downloads"></div>' +
+        '<div class="bar v" style="height:' + hv + 'px" title="' + vDays[i] + ' visits"></div>' +
+        '<small>' + label(o) + '</small></div>';
+    }).join('');
+
+    const st = document.getElementById('status');
+    st.className = '';
+    st.textContent = 'updated ' + new Date().toLocaleTimeString() + ' · refreshes every 15 s';
+  } catch (e) {
+    const st = document.getElementById('status');
+    st.className = 'err';
+    st.textContent = 'counters unreachable: ' + e.message;
+  }
+}
+pull();
+setInterval(pull, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+</script>

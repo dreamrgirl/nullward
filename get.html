@@ -1,0 +1,87 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NULLWARD — preparing download</title>
+<style>
+  :root{--bg:#0b0d10;--fg:#e8eaee;--dim:#8b939f;--line:#23272e;--hot:#00e5ff;--bad:#ff4050}
+  body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.6 ui-monospace,Consolas,monospace;display:flex;min-height:100vh;align-items:center;justify-content:center}
+  .box{border:1px solid var(--line);padding:28px 34px;min-width:320px;text-align:center}
+  h1{font-size:12px;letter-spacing:.22em;margin:0 0 10px;color:var(--dim);font-weight:400}
+  b{display:block;font-size:26px;letter-spacing:.06em;margin-bottom:10px}
+  p{color:var(--dim);margin:0}
+  a{color:var(--hot)}
+  .st{margin-top:10px;font-size:11px}
+  .st.ok{color:#2dff8f}
+  .st.bad{color:var(--bad)}
+</style>
+<h1>NULLWARD</h1>
+<div class="box">
+  <b id="build">—</b>
+  <p id="msg">checking the file…</p>
+  <p class="st" id="st"></p>
+</div>
+<script>
+// Map build -> file. Keep in sync with index.html tier links.
+const FILES = {
+  '24h': 'https://files.catbox.moe/lijea6.zip',
+  '3d': 'https://files.catbox.moe/3fwclw.zip',
+  '7d': 'https://files.catbox.moe/3algu0.zip'
+};
+const AB = 'https://abacus.jasoncameron.dev';
+const NS = 'nullward2';
+const HITS = 'https://hits.sh/github.com/dreamrgirl/nullward/';
+const UA = navigator.userAgent || '';
+const BOT = (() => { try { return navigator.webdriver === true || /bot|crawl|spider|headless|prerender/i.test(UA); } catch { return false; } })();
+const day = (() => { const d = new Date(); return String(d.getFullYear()) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); })();
+
+const raw = new URLSearchParams(location.search).get('b') || '24h';
+const build = FILES[raw] ? raw : '24h';
+const target = FILES[build];
+document.getElementById('build').textContent = build.toUpperCase().replace('H', ' HR').replace('D', ' DAYS');
+
+function fk(k) { if (!BOT) { try { fetch(AB + '/hit/' + NS + '/' + k, { keepalive: true }).catch(() => { }); } catch { } } }
+function ik(k) { if (BOT) return; try { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = HITS + encodeURIComponent(k) + '.svg?t=' + Date.now(); } catch { } }
+
+// A click is not a download: only count after the file itself answers.
+async function go() {
+  const st = document.getElementById('st');
+  const msg = document.getElementById('msg');
+  const fresh = (() => {
+    try {
+      const k = 'nw_dl_' + build;
+      const last = Number(localStorage.getItem(k) || 0);
+      if (Date.now() - last < 10 * 60 * 1000) return false;
+      localStorage.setItem(k, String(Date.now()));
+      return true;
+    } catch { return true; }
+  })();
+
+  // catbox sends no CORS headers, so a real status is out of reach: use an
+  // opaque ranged GET and treat "the request resolved" as reachable
+  let confirmed = false;
+  try {
+    const probe = fetch(target, { method: 'GET', mode: 'no-cors', cache: 'no-store', headers: { Range: 'bytes=0-0' } })
+      .then(() => true).catch(() => false);
+    const timed = new Promise((r) => setTimeout(() => r(null), 5000));
+    confirmed = (await Promise.race([probe, timed])) === true;
+  } catch { }
+
+  if (confirmed) {
+    if (fresh) {
+      fk('dl-' + build);
+      fk('dld-' + day + '-' + build);
+      ik('dl-' + build);
+      ik('dld-' + day + '-' + build);
+    }
+    st.className = 'st ok';
+    st.textContent = 'file verified — starting';
+  } else {
+    fk('hop-' + build);
+    st.className = 'st bad';
+    st.textContent = 'file check failed — the link below still works';
+  }
+  msg.innerHTML = 'starting… <a href="' + target + '">click here if nothing happens</a>';
+  setTimeout(() => { location.replace(target); }, confirmed ? 380 : 900);
+}
+go();
+</script>

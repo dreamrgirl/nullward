@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NULLWARD — An overlay copilot for hackathons, code and calls.</title>
+<meta name="author" content="Dream Girl">
+<meta name="description" content="Dream Girl built it. NULLWARD, an anonymous collective, releases it: an open-source AI overlay for hackathons, coding sessions and online meetings. It reads your screen, hears the call and stays off the share. GPL-3.0, bring your own key.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cmask id='m'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect y='14' width='32' height='4'/%3E%3C/mask%3E%3C/defs%3E%3Cpath d='M3 29V3H9L23 19V3H29V29H23L9 13V29Z' fill='%23EFF7FF' mask='url(%23m)'/%3E%3Crect x='25' y='14' width='7' height='3' fill='%2325D9FF'/%3E%3C/svg%3E">
+<!-- Optional external resource: fonts only. Fallbacks in style.css keep the page usable offline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- loaded without blocking script start; swaps in when ready -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Rubik+Glitch&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Rubik+Glitch&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- =====================================================================
+     CONFIG / CONTENT
+     Everything below this block up to "SITE" is editable content:
+       1. #tpl-profiles    six dossier articles (fictional branding)
+       2. #tpl-transcript  eight terminal rows
+       3. #bank            inline SVG symbol bank (portraits, icons, the mark)
+     Every other string on the page lives in its own chapter further down.
+     script.js clones the two templates once; it never holds copy.
+     ===================================================================== -->
+
+<!-- ---------- 1. PROFILES (six articles) ---------- -->
+<template id="tpl-profiles">
+
+  <article class="profile" id="file-014">
+    <div class="still profile__still">
+      <div class="portrait" role="img" aria-label="Engraved marble bust of Athena in profile beneath a crested Corinthian helmet">
+        <div class="portrait__relief">
+          <svg viewBox="0 0 640 400" aria-hidden="true"><use href="#bust-athena"/></svg>
+        </div>
+        <svg class="portrait__frame" viewBox="0 0 640 400" aria-hidden="true">
+          <path class="k-signal brk" stroke-width="2.5" d="M213 62v-17h17M422 45h17v17M439 295v17h-17M230 312h-17v-17"/>
+        </svg>
+      </div>
+      <span class="tag tag--tl">FILE <span data-field="file">014</span></span>
+      <span class="tag tag--br" data-field="clock">23:17:08</span>
+    </div>
+    <div class="profile__body">
+      <h3 class="profile__name" data-field="name">MIRA VALE</h3>
+      <dl class="fields">
+        <div class="fields__row"><dt>ALIAS</dt><dd data-field="alias">ATHENA</dd></div>
+        <div class="fields__row"><dt>AGE</dt><dd data-field="age">31</dd></div>
+        <div class="fields__row"><dt>LOCATION</dt><dd data-field="location">North Viaduct</dd></div>
+        <div class="fields__row"><dt>PREDICTION</dt><dd data-field="prediction">Leaving the district</dd></div>
+        <div class="fields__row"><dt>MATCH</dt><dd><span data-field="match">98.4%</span><span class="meter" role="meter" aria-label="Match" aria-valuemin="0" aria-valuemax="100" aria-valuenow="98.4" style="--v:.984"><span class="meter__fill"></span></span></dd></div>
+      </dl>
+      <details class="context" open>
+        <summary><span class="ctx-closed">READ CONTEXT +</span><span class="ctx-open">CLOSE CONTEXT −</span></summary>
+        <p><strong>WITNESS NOTE</strong> <span data-field="note">She crossed twice. Her brother was waiting on the other side.</span></p>
+      </details>
+    </div>
+  </article>
+
+  <article class="profile" id="file-015">
+    <div class="still profile__still">
+      <div class="portrait" role="img" aria-label="Engraved marble bust of Zeus with a deeply curled beard">
+        <div class="portrait__relief">
+          <svg viewBox="0 0 640 400" aria-hidden="true"><use href="#bust-zeus"/></svg>
+        </div>
+        <svg class="portrait__frame" viewBox="0 0 640 400" aria-hidden="true">
+          <path class="k-signal brk" stroke-width="2.5" d="M208 60v-17h17M413 43h17v17M430 313v17h-17M225 330h-17v-17"/>
+        </svg>
+      </div>
+      <span class="tag tag--tl">FILE <span data-field="file">015</span></span>
+      <span class="tag tag--br" data-field="clock">23:19:41</span>
+    </div>
+    <div class="profile__body">
+      <h3 class="profile__name" data-field="name">OREN KELL</h3>
+      <dl class="fields">
+        <div class="fields__row"><dt>ALIAS</dt><dd data-field="alias">ZEUS</dd></div>
+        <div class="fields__row"><dt>AGE</dt><dd data-field="age">46</dd></div>
+        <div class="fields__row"><dt>LOCATION</dt><dd data-field="location">Glass Market</dd></div>
+        <div class="fields__row"><dt>PREDICTION</dt><dd data-field="prediction">Unlicensed trade</dd></div>
+        <div class="fields__row"><dt>MATCH</dt><dd><span data-field="match">91.2%</span><span class="meter" role="meter" aria-label="Match" aria-valuemin="0" aria-valuemax="100" aria-valuenow="91.2" style="--v:.912"><span class="meter__fill"></span></span></dd></div>
+      </dl>
+      <details class="context">
+        <summary><span class="ctx-closed">READ CONTEXT +</span><span class="ctx-open">CLOSE CONTEXT −</span></summary>
+        <p><strong>WITNESS NOTE</strong> <span data-field="note">He hands out bread after the shutters come down.</span></p>
+      </details>
+    </div>
+  </article>
+
+  <article class="profile" id="file-016">
+    <div class="still profile__still">
+      <div class="portrait" role="img" aria-label="Engraved marble bust of Artemis wearing a crescent diadem">
+        <div class="portrait__relief">
+          <svg viewBox="0 0 640 400" aria-hidden="true"><use href="#bust-artemis"/></svg>
+        </div>
+        <svg class="portrait__frame" viewBox="0 0 640 400" aria-hidden="true">
+          <path class="k-signal brk" stroke-width="2.5" d="M215 69v-17h17M410 52h17v17M427 295v17h-17M232 312h-17v-17"/>
+        </svg>
+      </div>
+      <span class="tag tag--tl">FILE <span data-field="file">016</span></span>
+      <span class="tag tag--br" data-field="clock">23:22:03</span>
+    </div>
+    <div class="profile__body">
+      <h3 class="profile__name" data-field="name">INA ROOK</h3>
+      <dl class="fields">
+        <div class="fields__row"><dt>ALIAS</dt><dd data-field="alias">ARTEMIS</dd></div>
+        <div class="fields__row"><dt>AGE</dt><dd data-field="age">27</dd></div>
+        <div class="fields__row"><dt>LOCATION</dt><dd data-field="location">Lower Exchange</dd></div>
+        <div class="fields__row"><dt>PREDICTION</dt><dd data-field="prediction">Repeated contact</dd></div>
+        <div class="fields__row"><dt>MATCH</dt><dd><span data-field="match">96.0%</span><span class="meter" role="meter" aria-label="Match" aria-valuemin="0" aria-valuemax="100" aria-valuenow="96" style="--v:.96"><span class="meter__fill"></span></span></dd></div>
+      </dl>
+      <details class="context">
+        <summary><span class="ctx-closed">READ CONTEXT +</span><span class="ctx-open">CLOSE CONTEXT −</span></summary>
+        <p><strong>WITNESS NOTE</strong> <span data-field="note">The same nurse meets her father after every late shift.</span></p>
+      </details>
+    </div>
+  </article>
+
+  <article class="profile" id="file-017">
+    <div class="still profile__still">
+      <div class="portrait" role="img" aria-label="Engraved marble bust of Apollo wearing a laurel wreath">
+        <div class="portrait__relief">
+          <svg viewBox="0 0 640 400" aria-hidden="true"><use href="#bust-apollo"/></svg>
+        </div>
+        <svg class="portrait__frame" viewBox="0 0 640 400" aria-hidden="true">
+          <path class="k-signal brk" stroke-width="2.5" d="M209 60v-17h17M407 43h17v17M424 288v17h-17M226 305h-17v-17"/>
+        </svg>
+      </div>
+      <span class="tag tag--tl">FILE <span data-field="file">017</span></span>
+      <span class="tag tag--br" data-field="clock">23:25:16</span>
+    </div>
+    <div class="profile__body">
+      <h3 class="profile__name" data-field="name">TOMAS SEN</h3>
+      <dl class="fields">
+        <div class="fields__row"><dt>ALIAS</dt><dd data-field="alias">APOLLO</dd></div>
+        <div class="fields__row"><dt>AGE</dt><dd data-field="age">58</dd></div>
+        <div class="fields__row"><dt>LOCATION</dt><dd data-field="location">Flood Steps</dd></div>
+        <div class="fields__row"><dt>PREDICTION</dt><dd data-field="prediction">Route evasion</dd></div>
+        <div class="fields__row"><dt>MATCH</dt><dd><span data-field="match">87.6%</span><span class="meter" role="meter" aria-label="Match" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87.6" style="--v:.876"><span class="meter__fill"></span></span></dd></div>
+      </dl>
+      <details class="context">
+        <summary><span class="ctx-closed">READ CONTEXT +</span><span class="ctx-open">CLOSE CONTEXT −</span></summary>
+        <p><strong>WITNESS NOTE</strong> <span data-field="note">The lift has been broken for eleven days.</span></p>
+      </details>
+    </div>
+  </article>
+
+  <article class="profile" id="file-018">
+    <div class="still profile__still">
+      <div class="portrait" role="img" aria-label="Engraved marble bust of Hera with a palmette crown and veil">
+        <div class="portrait__relief">
+          <svg viewBox="0 0 640 400" aria-hidden="true"><use href="#bust-hera"/></svg>
+        </div>
+        <svg class="portrait__frame" viewBox="0 0 640 400" aria-hidden="true">
+          <path class="k-signal brk" stroke-width="2.5" d="M207 54v-17h17M419 37h17v17M436 299v17h-17M224 316h-17v-17"/>
+        </svg>
+      </div>
+      <span class="tag tag--tl">FILE <span data-field="file">018</span></span>
+      <span class="tag tag--br" data-field="clock">23:31:54</span>
+    </div>
+    <div class="profile__body">
+      <h3 class="profile__name" data-field="name">ADA VENN</h3>
+      <dl class="fields">
+        <div class="fields__row"><dt>ALIAS</dt><dd data-field="alias">HERA</dd></div>
+        <div class="fields__row"><dt>AGE</dt><dd data-field="age">39</dd></div>
+        <div class="fields__row"><dt>LOCATION</dt><dd data-field="location">East Platform</dd></div>
+        <div class="fields__row"><dt>PREDICTION</dt><dd data-field="prediction">Prolonged presence</dd></div>
+        <div class="fields__row"><dt>MATCH</dt><dd><span data-field="match">93.1%</span><span class="meter" role="meter" aria-label="Match" aria-valuemin="0" aria-valuemax="100" aria-valuenow="93.1" style="--v:.931"><span class="meter__fill"></span></span></dd></div>
+      </dl>
+      <details class="context">
+        <summary><span class="ctx-closed">READ CONTEXT +</span><span class="ctx-open">CLOSE CONTEXT −</span></summary>
+        <p><strong>WITNESS NOTE</strong> <span data-field="note">The last train never came.</span></p>
+      </details>
+    </div>
+  </article>
+
+  <article class="profile" id="file-019">
+    <div class="still profile__still">
+      <div class="portrait" role="img" aria-label="Engraved marble bust of Hermes in a winged helmet">
+        <div class="portrait__relief">
+          <svg viewBox="0 0 640 400" aria-hidden="true"><use href="#bust-hermes"/></svg>
+        </div>
+        <svg class="portrait__frame" viewBox="0 0 640 400" aria-hidden="true">
+          <path class="k-signal brk" stroke-width="2.5" d="M191 94v-17h17M395 77h17v17M412 300v17h-17M208 317h-17v-17"/>
+        </svg>
+      </div>
+      <span class="tag tag--tl">FILE <span data-field="file">019</span></span>
+      <span class="tag tag--br" data-field="clock">23:36:22</span>
+    </div>
+    <div class="profile__body">
+      <h3 class="profile__name" data-field="name">LEON MARR</h3>
+      <dl class="fields">
+        <div class="fields__row"><dt>ALIAS</dt><dd data-field="alias">HERMES</dd></div>
+        <div class="fields__row"><dt>AGE</dt><dd data-field="age">24</dd></div>
+        <div class="fields__row"><dt>LOCATION</dt><dd data-field="location">Relay Court</dd></div>
+        <div class="fields__row"><dt>PREDICTION</dt><dd data-field="prediction">Concealed identity</dd></div>
+        <div class="fields__row"><dt>MATCH</dt><dd><span data-field="match">89.7%</span><span class="meter" role="meter" aria-label="Match" aria-valuemin="0" aria-valuemax="100" aria-valuenow="89.7" style="--v:.897"><span class="meter__fill"></span></span></dd></div>
+      </dl>
+      <details class="context">
+        <summary><span class="ctx-closed">READ CONTEXT +</span><span class="ctx-open">CLOSE CONTEXT −</span></summary>
+        <p><strong>WITNESS NOTE</strong> <span data-field="note">It was raining. He pulled up his hood.</span></p>
+      </details>
+    </div>
+  </article>
+
+</template>
+
+<!-- ---------- 2. TRANSCRIPT (eight rows) ----------
+     Invented text. Never executed. data-kind: cmd | out | result -->
+<template id="tpl-transcript">
+  <!-- illustrative session, not literal CLI commands: a shortcut, a suggestion, a screen share -->
+  <p class="tline" data-kind="cmd"><span class="tl-time" data-field="time">03:12:40</span><span class="tl-prompt">&gt;</span><span class="tl-text" data-field="text">hotkey ask</span></p>
+  <p class="tline" data-kind="out"><span class="tl-time" data-field="time">03:12:40</span><span class="tl-prompt"></span><span class="tl-text" data-field="text">Screen frame captured.</span></p>
+  <p class="tline" data-kind="out"><span class="tl-time" data-field="time">03:12:41</span><span class="tl-prompt"></span><span class="tl-text" data-field="text">Mic and system audio attached.</span></p>
+  <p class="tline" data-kind="cmd"><span class="tl-time" data-field="time">03:12:41</span><span class="tl-prompt">&gt;</span><span class="tl-text" data-field="text">send gemini</span></p>
+  <p class="tline" data-kind="out"><span class="tl-time" data-field="time">03:12:43</span><span class="tl-prompt"></span><span class="tl-text" data-field="text">Suggestion / the 500s come from the retry loop. Cap it at 3.</span></p>
+  <p class="tline" data-kind="cmd"><span class="tl-time" data-field="time">03:13:05</span><span class="tl-prompt">&gt;</span><span class="tl-text" data-field="text">share.start teams</span></p>
+  <p class="tline" data-kind="out"><span class="tl-time" data-field="time">03:13:05</span><span class="tl-prompt"></span><span class="tl-text" data-field="text">Overlay excluded from capture.</span></p>
+  <p class="tline" data-kind="result"><span class="tl-time" data-field="time">03:13:06</span><span class="tl-prompt"></span><span class="tl-text" data-field="text">Click-through on. The share shows your editor.</span></p>
+</template>
+
+<!-- ---------- 3. SYMBOL BANK ----------
+     The theme supplies the icon colors and the grayscale stops for the portraits. -->
+<svg id="bank" class="bank" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- identity mark: N with the middle bar cut out -->
+    <mask id="mark-cut"><rect width="32" height="32" fill="#fff"/><rect y="14" width="32" height="4" fill="#000"/></mask>
+  </defs>
+  <defs id="relief">
+    <!-- Values in the stone scale are luminance samples for the engraving. -->
+    <filter id="sfumato" x="-50%" y="-70%" width="200%" height="240%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <filter id="edge" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.25"/>
+    </filter>
+    <radialGradient id="light" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="var(--stone-10)"/><stop offset="0.45" stop-color="var(--stone-10)" stop-opacity="0.68"/><stop offset="1" stop-color="var(--stone-10)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="var(--stone-0)"/><stop offset="0.46" stop-color="var(--stone-0)" stop-opacity="0.72"/><stop offset="1" stop-color="var(--stone-0)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="round" cx="0.27" cy="0.22" r="0.82">
+      <stop offset="0" stop-color="var(--stone-10)"/><stop offset="0.17" stop-color="var(--stone-9)"/><stop offset="0.38" stop-color="var(--stone-7)"/><stop offset="0.61" stop-color="var(--stone-4)"/><stop offset="0.83" stop-color="var(--stone-1)"/><stop offset="1" stop-color="var(--stone-3)"/>
+    </radialGradient>
+    <radialGradient id="flesh" cx="0.31" cy="0.3" r="0.77">
+      <stop offset="0" stop-color="var(--stone-10)"/><stop offset="0.22" stop-color="var(--stone-9)"/><stop offset="0.46" stop-color="var(--stone-7)"/><stop offset="0.67" stop-color="var(--stone-4)"/><stop offset="0.85" stop-color="var(--stone-2)"/><stop offset="1" stop-color="var(--stone-4)"/>
+    </radialGradient>
+    <radialGradient id="glancing" cx="0.53" cy="0.24" r="0.72">
+      <stop offset="0" stop-color="var(--stone-10)"/><stop offset="0.3" stop-color="var(--stone-8)"/><stop offset="0.51" stop-color="var(--stone-6)"/><stop offset="0.73" stop-color="var(--stone-3)"/><stop offset="0.89" stop-color="var(--stone-1)"/><stop offset="1" stop-color="var(--stone-4)"/>
+    </radialGradient>
+    <radialGradient id="vault" cx="0.28" cy="0.21" r="0.79">
+      <stop offset="0" stop-color="var(--stone-10)"/><stop offset="0.14" stop-color="var(--stone-8)"/><stop offset="0.32" stop-color="var(--stone-5)"/><stop offset="0.55" stop-color="var(--stone-3)"/><stop offset="0.8" stop-color="var(--stone-1)"/><stop offset="1" stop-color="var(--stone-5)"/>
+    </radialGradient>
+    <linearGradient id="flute" x1="0" y1="0" x2="1" y2="0.16">
+      <stop offset="0" stop-color="var(--stone-3)"/><stop offset="0.17" stop-color="var(--stone-9)"/><stop offset="0.24" stop-color="var(--stone-10)"/><stop offset="0.4" stop-color="var(--stone-7)"/><stop offset="0.65" stop-color="var(--stone-3)"/><stop offset="0.87" stop-color="var(--stone-1)"/><stop offset="1" stop-color="var(--stone-4)"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0.12" y2="1">
+      <stop offset="0" stop-color="var(--stone-4)"/><stop offset="0.14" stop-color="var(--stone-9)"/><stop offset="0.23" stop-color="var(--stone-10)"/><stop offset="0.42" stop-color="var(--stone-7)"/><stop offset="0.68" stop-color="var(--stone-3)"/><stop offset="0.85" stop-color="var(--stone-1)"/><stop offset="1" stop-color="var(--stone-4)"/>
+    </linearGradient>
+    <radialGradient id="cavity" cx="0.56" cy="0.42" r="0.61">
+      <stop offset="0" stop-color="var(--stone-0)"/><stop offset="0.46" stop-color="var(--stone-1)"/><stop offset="0.76" stop-color="var(--stone-4)"/><stop offset="1" stop-color="var(--stone-7)"/>
+    </radialGradient>
+    <linearGradient id="bounce" x1="0" y1="0.2" x2="1" y2="0.65">
+      <stop offset="0" stop-color="var(--stone-1)"/><stop offset="0.18" stop-color="var(--stone-3)"/><stop offset="0.4" stop-color="var(--stone-5)"/><stop offset="0.66" stop-color="var(--stone-2)"/><stop offset="0.85" stop-color="var(--stone-1)"/><stop offset="1" stop-color="var(--stone-5)"/>
+    </linearGradient>
+    <linearGradient id="dusk" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="var(--stone-0)" stop-opacity="0"/><stop offset="0.32" stop-color="var(--stone-0)" stop-opacity="0.05"/><stop offset="0.85" stop-color="var(--stone-0)" stop-opacity="0.82"/><stop offset="1" stop-color="var(--stone-0)" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="under" x1="0" y1="0" x2="0.04" y2="1">
+      <stop offset="0" stop-color="var(--stone-0)" stop-opacity="0.96"/><stop offset="0.42" stop-color="var(--stone-0)" stop-opacity="0.74"/><stop offset="1" stop-color="var(--stone-0)" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lid" cx="0.43" cy="0.92" r="0.86">
+      <stop offset="0" stop-color="var(--stone-10)"/><stop offset="0.38" stop-color="var(--stone-8)"/><stop offset="0.69" stop-color="var(--stone-4)"/><stop offset="1" stop-color="var(--stone-1)"/>
+    </radialGradient>
+    <radialGradient id="lip" cx="0.27" cy="0.19" r="0.85">
+      <stop offset="0" stop-color="var(--stone-10)"/><stop offset="0.26" stop-color="var(--stone-8)"/><stop offset="0.56" stop-color="var(--stone-5)"/><stop offset="0.88" stop-color="var(--stone-2)"/><stop offset="1" stop-color="var(--stone-3)"/>
+    </radialGradient>
+    <linearGradient id="bridge" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="var(--stone-6)"/><stop offset="0.14" stop-color="var(--stone-9)"/><stop offset="0.33" stop-color="var(--stone-10)"/><stop offset="0.47" stop-color="var(--stone-8)"/><stop offset="0.68" stop-color="var(--stone-4)"/><stop offset="0.9" stop-color="var(--stone-2)"/><stop offset="1" stop-color="var(--stone-4)"/>
+    </linearGradient>
+    <radialGradient id="coil" cx="0.26" cy="0.25" r="0.74">
+      <stop offset="0" stop-color="var(--stone-10)"/><stop offset="0.24" stop-color="var(--stone-8)"/><stop offset="0.45" stop-color="var(--stone-5)"/><stop offset="0.73" stop-color="var(--stone-2)"/><stop offset="0.88" stop-color="var(--stone-1)"/><stop offset="1" stop-color="var(--stone-4)"/>
+    </radialGradient>
+    <radialGradient id="tuft" cx="0.35" cy="0.36" r="0.68">
+      <stop offset="0" stop-color="var(--stone-8)"/><stop offset="0.23" stop-color="var(--stone-6)"/><stop offset="0.5" stop-color="var(--stone-4)"/><stop offset="0.79" stop-color="var(--stone-1)"/><stop offset="1" stop-color="var(--stone-3)"/>
+    </radialGradient>
+    <!-- Orbital recess, overhanging brow and unpainted carved eye. Origin is the tear duct. -->
+    <g id="orbit-cut">
+      <ellipse fill="url(#shade)" cx="25" cy="-3" rx="42" ry="31" transform="rotate(-8 25 -3)" opacity="0.97"/>
+      <ellipse fill="url(#shade)" cx="19" cy="-5" rx="31" ry="18" opacity="0.96"/>
+      <path fill="var(--stone-0)" opacity="0.75" filter="url(#edge)" d="M-2 3C3-21 31-23 53-6Q39-7 32 3L6 10Z"/>
+      <path fill="url(#ridge)" d="M-7-9C2-24 26-32 48-22Q55-19 63-9C45-18 25-14 15-11Q2-4-7-9Z"/>
+      <ellipse fill="url(#light)" cx="22" cy="-19" rx="30" ry="9" transform="rotate(-16 22 -19)" opacity="0.8"/>
+      <path fill="url(#round)" d="M1 3C9-11 24-19 43-6L51 0C33-8 23-6 14-3Q6 4 1 3Z"/>
+      <path fill="url(#lid)" d="M4 3Q19-10 41 0C36 6 16 9 4 3Z"/>
+      <path fill="url(#ridge)" d="M0 3C8 5 23 11 45-2Q42 6 27 10C16 13 4 8 0 3Z"/>
+      <path fill="url(#light)" opacity="0.73" d="M1 7Q26 20 49 0Q37 26 1 17Z"/>
+      <path fill="var(--stone-1)" opacity="0.55" filter="url(#edge)" d="M4 9Q21 20 41 9Q19 23 4 9Z"/>
+    </g>
+    <g id="lips">
+      <ellipse fill="url(#shade)" cx="2" cy="12" rx="30" ry="11" opacity="0.92"/>
+      <ellipse fill="url(#shade)" cx="0" cy="1" rx="39" ry="12" opacity="0.7"/>
+      <path fill="url(#bounce)" d="M-32 1C-23 0-12-12-5-9Q0-6 6-9C13-10 21-3 33 1Q19 6 7 3L-10 4Z"/>
+      <path fill="var(--stone-0)" d="M-34 2Q-19 0-11-2L0 0L9-2Q17-1 33 2Q14 4 6 5L-12 5Z"/>
+      <path fill="url(#lip)" d="M-29 3Q-17 2-7 4Q-1 6 7 4Q19 2 27 3C15 14-13 18-29 3Z"/>
+      <ellipse fill="url(#light)" cx="-8" cy="6" rx="12" ry="3" transform="rotate(6 -8 6)"/>
+      <ellipse fill="url(#shade)" cx="31" cy="3" rx="7" ry="6"/>
+      <ellipse fill="url(#shade)" cx="-31" cy="2" rx="6" ry="5"/>
+    </g>
+    <g id="ear-shell">
+      <path fill="url(#round)" d="M-4 18C4-14 33-11 32 12C31 28 20 38 17 45C13 54-2 51-2 36Z"/>
+      <path fill="url(#cavity)" d="M0 18C7 0 24-5 27 10Q27 23 12 39L4 40Z"/>
+      <path fill="url(#ridge)" d="M1 23C14 19 10 10 22 7C13 17 22 18 12 29L8 36Q10 23 1 23Z"/>
+      <ellipse fill="url(#light)" cx="9" cy="43" rx="8" ry="6"/>
+      <ellipse fill="url(#shade)" cx="3" cy="31" rx="7" ry="9"/>
+    </g>
+    <!-- Hair is cut in overlapping locks with a deeply drilled return. -->
+    <g id="volute">
+      <path fill="var(--stone-0)" d="M0 0C14 17 30 34 18 56C8 75-25 68-22 45Q-22 29-9 21Z"/>
+      <path fill="url(#coil)" d="M0 0C3 15 26 29 15 51Q11 59 2 60C17 51 12 37 0 37C-9 37-11 47-6 49Q-6 42 0 43C11 45 4 60-9 57C-24 52-21 35-11 25Q2 13 0 0Z"/>
+      <path fill="url(#ridge)" opacity="0.72" d="M-16 46C-15 28 2 26 10 34Q-3 28-12 45Q-12 57 4 56C-8 68-19 54-16 46Z"/>
+      <path fill="var(--stone-1)" opacity="0.78" d="M2 10C0 29-16 28-17 43C-21 28-3 24 2 10M4 13Q21 31 14 44Q16 30 4 13"/>
+      <path fill="url(#light)" d="M1 9C-1 30-17 27-21 45Q-24 25-5 17Z"/>
+      <ellipse fill="url(#shade)" cx="-2" cy="42" rx="7" ry="6"/>
+      <ellipse fill="url(#light)" cx="-6" cy="49" rx="5" ry="4" transform="rotate(0.2 -6 49)" opacity="0.76"/>
+    </g>
+    <g id="wave">
+      <path fill="url(#coil)" d="M0 0C20-8 51 2 58 20C67 41 82 39 87 36C65 59 49 47 35 29Q21 10 0 15C17 5 33 14 42 22Q31 2 0 0Z"/>
+      <path fill="url(#ridge)" d="M0 2C20-4 44 5 52 20Q65 43 80 39C59 54 50 20 39 15Q21 3 0 2Z"/>
+      <path fill="url(#tuft)" d="M-2 16Q18 7 36 29L55 49Q39 48 23 33Q15 21-2 16Z"/>
+      <path fill="url(#light)" d="M0 16Q17 6 33 27Q23 21 0 16Z"/>
+    </g>
+    <g id="falls">
+      <path fill="url(#flute)" d="M0 0C-18 18-20 38-13 61C-7 81 6 85-2 107C22 88 9 75 4 56Q-8 28 0 0Z"/>
+      <path fill="var(--stone-1)" opacity="0.8" d="M-5 10Q-20 37-5 67Q4 87 0 96Q9 83-3 61Q-16 35-5 10Z"/>
+      <path fill="url(#bounce)" d="M2 7Q-4 33 10 57Q22 77 10 95C28 83 17 55 13 44Q3 18 2 7Z"/>
+    </g>
+    <g id="throat">
+      <path fill="url(#flesh)" d="M259 200L380 205C369 291 384 308 429 324C489 345 537 330 565 421H74C93 366 127 349 175 340C246 327 273 305 259 200Z"/>
+      <path fill="url(#flute)" opacity="0.82" filter="url(#sfumato)" d="M259 210Q272 301 235 316Q282 308 318 383C313 334 281 321 259 210Z"/>
+      <path fill="url(#bounce)" opacity="0.83" filter="url(#sfumato)" d="M375 207Q360 304 407 319Q341 328 318 391Q364 305 375 207Z"/>
+      <ellipse fill="url(#shade)" cx="337" cy="274" rx="94" ry="66" transform="rotate(12 337 274)"/>
+      <path fill="var(--stone-0)" opacity="0.75" filter="url(#sfumato)" d="M258 214L376 226L369 283L337 312Q309 316 262 281Z"/>
+      <ellipse fill="url(#light)" cx="199" cy="348" rx="99" ry="18" transform="rotate(-9 199 348)" opacity="0.92"/>
+      <ellipse fill="url(#shade)" cx="239" cy="369" rx="91" ry="12" transform="rotate(12 239 369)" opacity="0.83"/>
+      <ellipse fill="url(#light)" cx="250" cy="360" rx="66" ry="9" transform="rotate(12 250 360)"/>
+      <ellipse fill="url(#light)" cx="405" cy="358" rx="75" ry="12" transform="rotate(-11 405 358)" opacity="0.48"/>
+      <ellipse fill="url(#shade)" cx="321" cy="379" rx="31" ry="13" transform="rotate(-7 321 379)" opacity="0.65"/>
+      <ellipse fill="url(#light)" cx="188" cy="404" rx="123" ry="49" opacity="0.64"/>
+    </g>
+    <g id="mantle">
+      <path fill="url(#vault)" d="M60 424Q78 368 134 349Q192 332 216 306C243 296 280 337 356 360Q410 347 452 313Q471 320 484 340C521 339 563 370 587 424Z"/>
+      <path fill="url(#ridge)" d="M108 414Q164 333 218 310Q265 351 354 362Q274 357 235 333C187 320 183 362 108 414Z"/>
+      <path fill="url(#ridge)" d="M145 421C190 373 189 328 230 333Q209 338 201 368Q188 396 145 421Z"/>
+      <path fill="url(#ridge)" d="M184 421Q212 395 218 361C225 317 259 377 359 367Q284 387 244 362C212 350 244 388 184 421Z"/>
+      <path fill="url(#ridge)" d="M249 419C316 385 389 407 455 312C392 356 372 372 294 381Q258 385 228 406Z"/>
+      <path fill="url(#ridge)" opacity="0.65" d="M305 424Q383 390 426 349Q371 391 484 340Q425 383 394 412Q447 349 305 424Z"/>
+      <path fill="url(#bounce)" d="M405 420Q489 298 508 353Q471 336 405 420M477 427Q523 314 579 406Q534 344 477 427Z"/>
+      <ellipse fill="url(#light)" cx="137" cy="363" rx="78" ry="10" transform="rotate(-25 137 363)"/>
+    </g>
+    <g id="pin">
+      <ellipse fill="url(#vault)" cx="0" cy="0" rx="24" ry="24"/>
+      <ellipse fill="url(#cavity)" cx="0" cy="0" rx="20" ry="20"/>
+      <ellipse fill="url(#round)" cx="0" cy="0" rx="15" ry="15"/>
+    </g>
+    <g id="nose">
+      <path fill="var(--stone-0)" opacity="0.79" filter="url(#sfumato)" d="M-6-14L13-6Q15 18 34 47L26 61L11 69L-15 55Z"/>
+      <path fill="url(#bridge)" d="M-11-13Q-1-23 9-10Q9 20 19 40Q25 50 16 55L3 61L-13 55Q-23 51-16 38Q-9 21-11-13Z"/>
+      <ellipse fill="url(#light)" cx="-4" cy="15" rx="9" ry="35" opacity="0.64"/>
+      <ellipse fill="url(#round)" cx="-17" cy="47" rx="10" ry="9"/>
+      <ellipse fill="url(#vault)" cx="16" cy="47" rx="10" ry="9"/>
+      <path fill="url(#ridge)" d="M-22 51L-12 46Q-3 49 11 46L24 50L5 62L-3 61Z"/>
+      <ellipse fill="url(#light)" cx="-4" cy="44" rx="13" ry="9" opacity="0.93"/>
+      <path fill="var(--stone-0)" d="M-23 52Q-18 45-8 56Q-14 54-23 52M7 57Q12 48 22 51L17 54Z"/>
+      <ellipse fill="url(#shade)" cx="2" cy="62" rx="10" ry="8" opacity="0.84"/>
+    </g>
+    <g id="feather">
+      <path fill="url(#ridge)" d="M0 0Q31-27 96-20Q138-18 176-32Q136 1 70-1Q34-2 0 0Z"/>
+      <path fill="var(--stone-1)" opacity="0.78" d="M13-4Q56-16 109-13Q132-13 155-22Q136-11 109-11Q57-13 13-4Z"/>
+      <path fill="url(#light)" d="M37-12Q61-21 100-19Q136-18 162-27Q104-12 37-12Z"/>
+    </g>
+    <g id="leaf">
+      <path fill="url(#round)" d="M0 0Q13-22 42-19Q57-17 70-23Q45 6 0 0Z"/>
+      <path fill="url(#bounce)" d="M0 0L65-21Q43 5 0 0Z"/>
+      <path fill="var(--stone-9)" d="M0 0Q23-11 60-19Q24-9 0 0Z"/>
+    </g>
+    <g id="petal">
+      <path fill="url(#flute)" d="M0 0Q-19-18 0-41Q17-18 0 0Z"/>
+    </g>
+    <g id="palmette">
+      <use href="#petal" transform="translate(0 0) rotate(-56) scale(0.69 0.69)"/>
+      <use href="#petal" transform="translate(0 0) rotate(56) scale(0.69 0.69)"/>
+      <use href="#petal" transform="translate(0 0) rotate(-28) scale(0.85 0.85)"/>
+      <use href="#petal" transform="translate(0 0) rotate(28) scale(0.85 0.85)"/>
+      <use href="#petal" transform="translate(0 0)"/>
+      <ellipse fill="url(#round)" cx="0" cy="-2" rx="5" ry="5"/>
+    </g>
+  </defs>
+
+  <!-- icons (decorative; drawn in currentColor) -->
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M3 29V3H9L23 19V3H29V29H23L9 13V29Z" fill="currentColor" mask="url(#mark-cut)"/><rect x="25" y="14" width="7" height="3" class="f-signal"/></symbol>
+  <symbol id="i-arrow-ne" viewBox="0 0 16 16"><path d="M4 12L12 4M5 4H12V11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 16 16"><path d="M8 3V13M3.5 8.5L8 13L12.5 8.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3L12.5 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M4 3H7V13H4ZM9 3H12V13H9Z" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.5 3L13 8L4.5 13Z" fill="currentColor"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4" fill="currentColor"/></symbol>
+
+  <g id="bust-athena">
+    <!-- Athena · high crest, raised mask and trailing horsehair. -->
+    <use href="#throat" transform="translate(-14 7)"/>
+    <use href="#mantle" transform="translate(-8 2)"/>
+    <use href="#pin" transform="translate(206 340) scale(1.08 1.08)"/>
+    <path fill="url(#tuft)" d="M167 136Q121 300 214 322L273 262L313 146Z"/>
+    <use href="#falls" transform="translate(191 169) rotate(-2) scale(1.6 1.6)"/>
+    <use href="#falls" transform="translate(219 200) rotate(11) scale(1.2 1.2)"/>
+    <use href="#falls" transform="translate(249 203) rotate(-7) scale(1.1 1.1)"/>
+    <use href="#volute" transform="translate(196 250) rotate(15) scale(1.18 1.18)"/>
+    <use href="#volute" transform="translate(227 244) rotate(-3) scale(1.32 1.32)"/>
+    <use href="#volute" transform="translate(246 209) rotate(-15) scale(0.91 0.91)"/>
+    <path fill="var(--stone-0)" opacity="0.88" filter="url(#sfumato)" d="M260 200L371 282L358 309Q322 314 279 282Z"/>
+    <g transform="rotate(-4 333 200)">
+      <clipPath id="a-face"><path d="M253 135Q318 88 389 114Q403 142 401 160C400 167 395 169 399 175L424 215Q429 224 416 225L403 227Q400 232 404 237Q413 243 403 247Q408 255 398 260C390 270 404 282 391 290C377 302 357 294 346 288Q300 268 283 248L251 206Z"/></clipPath>
+      <g clip-path="url(#a-face)">
+        <path fill="url(#glancing)" d="M253 135Q318 88 389 114Q403 142 401 160C400 167 395 169 399 175L424 215Q429 224 416 225L403 227Q400 232 404 237Q413 243 403 247Q408 255 398 260C390 270 404 282 391 290C377 302 357 294 346 288Q300 268 283 248L251 206Z"/>
+        <ellipse fill="url(#light)" cx="370" cy="155" rx="48" ry="43" transform="rotate(-5 370 155)"/>
+        <ellipse fill="url(#shade)" cx="300" cy="161" rx="48" ry="69" opacity="0.97"/>
+        <ellipse fill="url(#shade)" cx="343" cy="240" rx="49" ry="32" transform="rotate(27 343 240)" opacity="0.74"/>
+        <ellipse fill="url(#light)" cx="354" cy="206" rx="47" ry="31" transform="rotate(-22 354 206)" opacity="0.98"/>
+        <ellipse fill="url(#light)" cx="373" cy="246" rx="32" ry="30" opacity="0.7"/>
+        <ellipse fill="url(#light)" cx="374" cy="280" rx="26" ry="20" transform="rotate(-18 374 280)"/>
+        <ellipse fill="url(#shade)" cx="393" cy="263" rx="28" ry="10" transform="rotate(-12 393 263)" opacity="0.87"/>
+        <use href="#orbit-cut" transform="translate(389 177) rotate(-1) scale(-0.94 0.97)"/>
+        <path fill="url(#bridge)" d="M389 163Q401 164 408 178L430 223L395 228Q405 214 389 190Z"/>
+        <path fill="url(#light)" d="M387 163Q408 165 429 219Q407 222 387 163Z"/>
+        <path fill="url(#bounce)" d="M379 222Q385 207 397 217Q407 222 427 218L413 229L401 234Z"/>
+        <ellipse fill="url(#light)" cx="385" cy="215" rx="9" ry="7"/>
+        <path fill="var(--stone-0)" d="M383 222Q389 215 400 225L392 224Z"/>
+        <ellipse fill="url(#shade)" cx="401" cy="230" rx="18" ry="9" transform="rotate(-12 401 230)"/>
+        <ellipse fill="url(#light)" cx="395" cy="237" rx="8" ry="7"/>
+        <path fill="url(#bounce)" d="M367 249Q384 246 398 237Q406 237 409 245L396 249Z"/>
+        <path fill="var(--stone-0)" d="M365 249L394 244L406 246L398 250Z"/>
+        <path fill="url(#lip)" d="M371 249Q387 246 405 249L402 257Q384 263 371 249Z"/>
+        <ellipse fill="url(#shade)" cx="372" cy="246" rx="8" ry="7"/>
+        <ellipse fill="url(#light)" cx="385" cy="251" rx="9" ry="4"/>
+        <path fill="url(#under)" opacity="0.86" filter="url(#sfumato)" d="M248 105H412V152Q337 144 294 207L246 218Z"/>
+      </g>
+      <use href="#ear-shell" transform="translate(285 179) scale(-0.98 1.06)"/>
+      <use href="#volute" transform="translate(309 126) rotate(12) scale(0.86 0.86)"/>
+      <use href="#volute" transform="translate(337 114) rotate(17) scale(0.73 0.73)"/>
+      <use href="#volute" transform="translate(366 102) rotate(18) scale(0.62 0.62)"/>
+      <use href="#volute" transform="translate(387 99) rotate(5) scale(0.51 0.51)"/>
+    </g>
+    <path fill="url(#vault)" d="M97 292C150 231 92 157 136 81C173 15 268-20 368 15L405 44L378 79C269 33 173 119 192 207Q166 272 97 292Z"/>
+    <path fill="url(#ridge)" d="M111 274C144 227 101 131 160 69Q106 149 140 201Q142 254 111 274Z"/>
+    <path fill="url(#tuft)" d="M119 279C186 185 85 94 240 25C106 106 215 190 119 279Z"/>
+    <path fill="var(--stone-9)" opacity="0.53" d="M345 16L327 66l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M334 13L321 64l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M324 10L315 62l4 2Z"/>
+    <path fill="var(--stone-9)" opacity="0.53" d="M313 7L308 60l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M301 5L301 59l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M290 4L295 58l4 2Z"/>
+    <path fill="var(--stone-9)" opacity="0.53" d="M279 4L288 58l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M267 4L281 58l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M256 5L274 59l4 2Z"/>
+    <path fill="var(--stone-9)" opacity="0.53" d="M245 7L268 60l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M234 10L261 62l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M223 13L255 64l4 2Z"/>
+    <path fill="var(--stone-9)" opacity="0.53" d="M213 17L248 66l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M202 21L242 69l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M193 26L237 72l4 2Z"/>
+    <path fill="var(--stone-9)" opacity="0.53" d="M183 32L231 76l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M175 38L226 80l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M166 45L221 84l4 2Z"/>
+    <path fill="var(--stone-9)" opacity="0.53" d="M159 52L216 89l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M152 60L212 94l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M145 68L208 99l4 2Z"/>
+    <path fill="var(--stone-9)" opacity="0.53" d="M140 77L205 104l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M135 86L202 110l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M130 95L200 116l4 2Z"/>
+    <path fill="var(--stone-9)" opacity="0.53" d="M127 104L197 122l4 2Z"/>
+    <path fill="var(--stone-1)" opacity="0.53" d="M124 114L196 128l4 2Z"/>
+    <path fill="url(#ridge)" d="M165 178C153 52 313-7 391 46L368 81Q221 68 165 178Z"/>
+    <path fill="url(#round)" d="M169 190C164 92 235 35 321 46Q381 49 411 106L451 158Q420 148 385 118C332 124 282 157 261 209L249 270L187 236Z"/>
+    <path fill="url(#ridge)" d="M175 157Q194 27 337 52Q209 50 175 157Z"/>
+    <path fill="url(#bounce)" opacity="0.83" d="M186 171Q198 100 270 74Q216 105 223 155Q246 150 254 178L241 252L193 228Z"/>
+    <path fill="url(#cavity)" d="M249 141Q278 83 356 90Q343 110 312 114Q273 121 249 141Z"/>
+    <path fill="var(--stone-0)" d="M261 130Q289 94 351 93Q336 108 303 111Z"/>
+    <path fill="url(#ridge)" d="M245 133Q290 72 350 88Q285 90 245 133Z"/>
+    <path fill="url(#ridge)" d="M245 255Q259 133 375 109L384 118C302 139 268 167 245 255Z"/>
+    <path fill="url(#flute)" d="M355 92Q371 78 389 90L450 157L408 138Z"/>
+    <path fill="var(--stone-0)" d="M392 95Q414 105 420 121L410 117Z"/>
+    <use href="#pin" transform="translate(221 169) scale(0.94 0.94)"/>
+    <path fill="url(#ridge)" d="M183 220Q219 249 248 258L246 265L185 228Z"/>
+  </g>
+
+  <g id="bust-zeus">
+    <use href="#throat" transform="translate(-45 1) scale(1.13 1.05)"/>
+    <path fill="url(#vault)" d="M179 270C150 201 171 22 283 26Q323 36 357 19C454 35 478 221 446 268L327 332Z"/>
+    <use href="#falls" transform="translate(215 83) rotate(12) scale(1.6 1.6)"/>
+    <use href="#falls" transform="translate(438 108) rotate(-5) scale(1.55 1.55)"/>
+    <use href="#falls" transform="translate(207 131) rotate(11) scale(1.48 1.48)"/>
+    <use href="#falls" transform="translate(415 102) rotate(-4) scale(1.38 1.38)"/>
+    <use href="#volute" transform="translate(193 153) rotate(24) scale(1.53 1.53)"/>
+    <use href="#volute" transform="translate(199 90) rotate(14) scale(1.34 1.34)"/>
+    <use href="#volute" transform="translate(226 48) rotate(21) scale(1.34 1.34)"/>
+    <use href="#volute" transform="translate(206 197) rotate(15) scale(1.18 1.18)"/>
+    <use href="#volute" transform="translate(422 158) rotate(-19) scale(-1.45 1.62)"/>
+    <use href="#volute" transform="translate(424 79) rotate(-12) scale(1.47 1.47)"/>
+    <use href="#volute" transform="translate(384 40) rotate(-28) scale(-1.33 1.44)"/>
+    <clipPath id="z-face"><path d="M219 123Q239 34 326 58Q414 51 418 131L410 196Q396 254 337 285Q239 278 223 186Z"/></clipPath>
+    <g clip-path="url(#z-face)">
+      <path fill="url(#flesh)" d="M219 123Q239 34 326 58Q414 51 418 131L410 196Q396 254 337 285Q239 278 223 186Z"/>
+      <ellipse fill="url(#light)" cx="285" cy="106" rx="68" ry="59" transform="rotate(-2 285 106)" opacity="0.86"/>
+      <ellipse fill="url(#shade)" cx="369" cy="221" rx="45" ry="62" transform="rotate(31 369 221)" opacity="0.76"/>
+      <ellipse fill="url(#shade)" cx="247" cy="208" rx="28" ry="56" transform="rotate(-28 247 208)" opacity="0.68"/>
+      <ellipse fill="url(#light)" cx="271" cy="180" rx="42" ry="25" transform="rotate(-12 271 180)" opacity="0.96"/>
+      <ellipse fill="url(#light)" cx="364" cy="178" rx="43" ry="23" transform="rotate(-19 364 178)" opacity="0.65"/>
+      <ellipse fill="url(#shade)" cx="336" cy="199" rx="27" ry="16" transform="rotate(49 336 199)" opacity="0.66"/>
+      <ellipse fill="url(#light)" cx="304" cy="231" rx="40" ry="29" transform="rotate(-9 304 231)" opacity="0.68"/>
+      <ellipse fill="url(#shade)" cx="314" cy="226" rx="6" ry="15" transform="rotate(-6 314 226)" opacity="0.8"/>
+      <ellipse fill="url(#light)" cx="307" cy="223" rx="4" ry="13"/>
+      <ellipse fill="url(#shade)" cx="323" cy="282" rx="58" ry="20" transform="rotate(-6 323 282)" opacity="0.9"/>
+      <ellipse fill="url(#light)" cx="308" cy="263" rx="32" ry="18" transform="rotate(-9 308 263)" opacity="0.92"/>
+      <ellipse fill="url(#light)" cx="316" cy="269" rx="29" ry="17" transform="rotate(-8 316 269)" opacity="0.38"/>
+      <use href="#orbit-cut" transform="translate(302 149) rotate(-166) scale(1.2 -0.98)"/>
+      <use href="#orbit-cut" transform="translate(334 150) rotate(-13) scale(1.18 1.04)"/>
+      <path fill="var(--stone-1)" opacity="0.8" filter="url(#edge)" d="M246 109Q266 97 298 106T361 101Q334 114 296 109T246 109M276 95Q291 98 342 90Q322 100 276 95M298 114Q308 114 315 136L311 132ZM336 112Q323 123 324 135L330 122Z"/>
+      <path fill="url(#ridge)" d="M231 121Q251 101 285 118L310 135Q296 134 272 124Q257 118 231 121M333 132Q355 99 394 114Q370 114 347 132Z"/>
+      <path fill="var(--stone-0)" opacity="0.64" filter="url(#edge)" d="M235 173Q269 204 289 164Q268 199 235 173M345 169Q374 192 399 158Q385 186 364 180Z"/>
+      <path fill="url(#shade)" opacity="0.78" d="M291 174L296 207L265 227L241 185Z"/>
+      <use href="#lips" transform="translate(313 234) rotate(-2) scale(1.12 0.92)"/>
+      <use href="#nose" transform="translate(317 144) rotate(3) scale(0.99 1.125)"/>
+      <path fill="url(#dusk)" opacity="0.58" d="M219 123Q239 34 326 58Q414 51 418 131L410 196Q396 254 337 285Q239 278 223 186Z"/>
+    </g>
+    <use href="#wave" transform="translate(315 74) rotate(167) scale(1.24 1.26)"/>
+    <use href="#wave" transform="translate(323 65) rotate(164) scale(0.97 1.11)"/>
+    <use href="#wave" transform="translate(319 60) rotate(-38) scale(1.23 1.3)"/>
+    <use href="#wave" transform="translate(319 78) rotate(-26) scale(0.98 1.04)"/>
+    <use href="#volute" transform="translate(271 34) rotate(46) scale(1.09 1.09)"/>
+    <use href="#volute" transform="translate(360 21) rotate(-57) scale(-1.23 1.13)"/>
+    <use href="#volute" transform="translate(247 79) rotate(21) scale(0.85 0.85)"/>
+    <use href="#volute" transform="translate(393 75) rotate(-15) scale(-0.9 0.89)"/>
+    <path fill="url(#tuft)" d="M211 177Q250 227 294 208Q321 221 348 206Q395 212 418 169Q431 274 382 312Q344 346 293 349Q220 308 211 177Z"/>
+    <use href="#volute" transform="translate(216 184) rotate(-13) scale(1.03 1.44)"/>
+    <use href="#volute" transform="translate(409 173) rotate(-3) scale(-1.22 1.56)"/>
+    <use href="#volute" transform="translate(221 238) rotate(-18) scale(1.13 1.47)"/>
+    <use href="#volute" transform="translate(390 218) rotate(-8) scale(-1.22 1.58)"/>
+    <use href="#volute" transform="translate(247 243) rotate(-14) scale(1.13 1.52)"/>
+    <use href="#volute" transform="translate(367 243) rotate(10) scale(-1.3 1.57)"/>
+    <use href="#volute" transform="translate(284 266) rotate(-9) scale(1.1 1.51)"/>
+    <use href="#volute" transform="translate(337 267) rotate(8) scale(-1.12 1.48)"/>
+    <use href="#volute" transform="translate(314 279) rotate(2) scale(0.94 1.15)"/>
+    <use href="#volute" transform="translate(261 214) rotate(2) scale(0.88 1.29)"/>
+    <use href="#volute" transform="translate(366 214) rotate(-3) scale(-0.87 1.17)"/>
+    <ellipse fill="url(#shade)" cx="316" cy="232" rx="63" ry="27"/>
+    <use href="#lips" transform="translate(313 238) rotate(-1) scale(1 0.82)"/>
+    <use href="#volute" transform="translate(311 251) rotate(-7) scale(0.79 1.13)"/>
+    <use href="#wave" transform="translate(312 207) rotate(150) scale(0.88 -0.82)"/>
+    <use href="#wave" transform="translate(318 208) rotate(23) scale(0.87 0.78)"/>
+    <path fill="url(#dusk)" opacity="0.64" d="M323 216Q366 225 409 185L421 252L371 313L327 350Z"/>
+    <path fill="url(#ridge)" d="M346 424Q427 348 434 297Q500 291 558 380Q485 326 445 333Q392 401 346 424Z"/>
+    <path fill="url(#flute)" d="M408 425Q482 299 529 343Q558 349 585 413Q513 329 408 425Z"/>
+  </g>
+
+  <g id="bust-artemis">
+    <use href="#throat" transform="translate(23 0)"/>
+    <use href="#mantle" transform="translate(11 11)"/>
+    <use href="#pin" transform="translate(452 342)"/>
+    <ellipse fill="url(#vault)" cx="434" cy="98" rx="64" ry="65" transform="rotate(-22 434 98)"/>
+    <use href="#wave" transform="translate(402 48) rotate(-12) scale(1.13 1.1)"/>
+    <use href="#wave" transform="translate(421 42) rotate(17) scale(0.96 0.97)"/>
+    <use href="#wave" transform="translate(445 51) rotate(48) scale(1.2 1.01)"/>
+    <ellipse fill="url(#tuft)" cx="340" cy="151" rx="127" ry="117"/>
+    <use href="#volute" transform="translate(450 135) rotate(-7) scale(-1.06 1.18)"/>
+    <use href="#volute" transform="translate(446 183) rotate(14) scale(1.13 1.23)"/>
+    <use href="#volute" transform="translate(417 205) rotate(8) scale(0.76 1.22)"/>
+    <g transform="rotate(-8 320 181)">
+      <clipPath id="d-face"><path d="M228 143C229 72 342 57 394 124Q410 170 380 230Q362 264 300 293Q276 306 258 283L234 241L228 221L230 186Q222 174 228 143Z"/></clipPath>
+      <g clip-path="url(#d-face)">
+        <path fill="url(#flesh)" d="M228 143C229 72 342 57 394 124Q410 170 380 230Q362 264 300 293Q276 306 258 283L234 241L228 221L230 186Q222 174 228 143Z"/>
+        <ellipse fill="url(#light)" cx="270" cy="131" rx="68" ry="59" transform="rotate(4 270 131)" opacity="0.86"/>
+        <ellipse fill="url(#shade)" cx="329" cy="241" rx="45" ry="62" transform="rotate(31 329 241)" opacity="0.76"/>
+        <ellipse fill="url(#shade)" cx="207" cy="228" rx="28" ry="56" transform="rotate(-28 207 228)" opacity="0.68"/>
+        <ellipse fill="url(#light)" cx="231" cy="200" rx="42" ry="25" transform="rotate(-12 231 200)" opacity="0.96"/>
+        <ellipse fill="url(#light)" cx="324" cy="198" rx="43" ry="23" transform="rotate(-19 324 198)" opacity="0.65"/>
+        <ellipse fill="url(#shade)" cx="296" cy="219" rx="27" ry="16" transform="rotate(49 296 219)" opacity="0.66"/>
+        <ellipse fill="url(#light)" cx="262" cy="242" rx="40" ry="29" transform="rotate(-9 262 242)" opacity="0.68"/>
+        <ellipse fill="url(#shade)" cx="272" cy="237" rx="6" ry="15" transform="rotate(-6 272 237)" opacity="0.8"/>
+        <ellipse fill="url(#light)" cx="265" cy="234" rx="4" ry="13"/>
+        <ellipse fill="url(#shade)" cx="281" cy="293" rx="58" ry="20" transform="rotate(-6 281 293)" opacity="0.9"/>
+        <ellipse fill="url(#light)" cx="266" cy="274" rx="32" ry="18" transform="rotate(-9 266 274)" opacity="0.92"/>
+        <ellipse fill="url(#light)" cx="274" cy="280" rx="29" ry="17" transform="rotate(-8 274 280)" opacity="0.38"/>
+        <use href="#orbit-cut" transform="translate(263 169) rotate(7) scale(-0.63 0.93)"/>
+        <use href="#orbit-cut" transform="translate(292 170) rotate(-7) scale(1.18 1.04)"/>
+        <ellipse fill="url(#light)" cx="314" cy="200" rx="41" ry="24" transform="rotate(-12 314 200)"/>
+        <ellipse fill="url(#shade)" cx="363" cy="153" rx="38" ry="47"/>
+        <use href="#lips" transform="translate(271 245) rotate(4) scale(0.88 0.97)"/>
+        <use href="#nose" transform="translate(277 164) rotate(16) scale(0.99 1.0125)"/>
+        <path fill="url(#dusk)" opacity="0.58" d="M228 143C229 72 342 57 394 124Q410 170 380 230Q362 264 300 293Q276 306 258 283L234 241L228 221L230 186Q222 174 228 143Z"/>
+        <path fill="url(#under)" opacity="0.94" filter="url(#sfumato)" d="M212 99L266 85L370 115L382 182Q322 142 275 124Q239 130 215 167Z"/>
+      </g>
+      <use href="#ear-shell" transform="translate(374 175) rotate(-4) scale(1.16 1.16)"/>
+      <path fill="url(#vault)" d="M210 154C197 80 278 28 367 56Q452 74 442 173Q400 129 374 201C365 151 316 147 278 105Q238 117 210 154Z"/>
+      <use href="#wave" transform="translate(274 109) rotate(146) scale(0.92 -0.95)"/>
+      <use href="#wave" transform="translate(272 91) rotate(157) scale(0.95 -0.89)"/>
+      <use href="#wave" transform="translate(275 96) rotate(15) scale(1.34 1.06)"/>
+      <use href="#wave" transform="translate(292 84) rotate(12) scale(1.45 1.23)"/>
+      <use href="#wave" transform="translate(345 83) rotate(14) scale(1.11 0.96)"/>
+      <use href="#volute" transform="translate(358 136) rotate(-14) scale(-0.69 0.94)"/>
+      <path fill="url(#ridge)" d="M209 122Q238 48 324 52Q394 53 439 129C366 61 259 49 209 122Z"/>
+      <path fill="url(#ridge)" d="M209 109Q262 22 374 65Q323 40 209 109Z"/>
+      <path fill="url(#round)" d="M208 2C218 84 322 91 350 4C360 115 196 117 208 2Z"/>
+      <path fill="url(#ridge)" d="M210 17C231 87 314 93 348 16C321 101 219 91 210 17Z"/>
+      <path fill="url(#light)" d="M210 8Q220 77 295 75Q222 98 210 8Z"/>
+    </g>
+  </g>
+
+  <g id="bust-apollo">
+    <use href="#throat" transform="translate(-31 0) scale(1.04 1.02)"/>
+    <path fill="url(#vault)" d="M179 186Q154 28 307 33Q410 38 437 132L354 211L233 277Q163 255 179 186Z"/>
+    <use href="#volute" transform="translate(205 145) rotate(11) scale(1.34 1.41)"/>
+    <use href="#volute" transform="translate(188 176) rotate(6) scale(-1.06 1.19)"/>
+    <use href="#volute" transform="translate(208 206) rotate(-19) scale(1.09 1.14)"/>
+    <use href="#volute" transform="translate(239 199) rotate(3) scale(0.86 1.18)"/>
+    <g transform="rotate(-15 334 180)">
+      <clipPath id="p-face"><path d="M234 113Q299 26 395 88C413 100 425 137 419 161L418 206Q408 256 386 275C370 292 345 285 331 278Q250 240 243 208Z"/></clipPath>
+      <g clip-path="url(#p-face)">
+        <path fill="url(#flesh)" d="M234 113Q299 26 395 88C413 100 425 137 419 161L418 206Q408 256 386 275C370 292 345 285 331 278Q250 240 243 208Z"/>
+        <ellipse fill="url(#light)" cx="348" cy="111" rx="68" ry="59" transform="rotate(-3 348 111)" opacity="0.86"/>
+        <ellipse fill="url(#shade)" cx="410" cy="225" rx="45" ry="62" transform="rotate(31 410 225)" opacity="0.76"/>
+        <ellipse fill="url(#shade)" cx="288" cy="212" rx="28" ry="56" transform="rotate(-28 288 212)" opacity="0.68"/>
+        <ellipse fill="url(#light)" cx="312" cy="184" rx="42" ry="25" transform="rotate(-12 312 184)" opacity="0.96"/>
+        <ellipse fill="url(#light)" cx="405" cy="182" rx="43" ry="23" transform="rotate(-19 405 182)" opacity="0.65"/>
+        <ellipse fill="url(#shade)" cx="377" cy="203" rx="27" ry="16" transform="rotate(49 377 203)" opacity="0.66"/>
+        <ellipse fill="url(#light)" cx="356" cy="229" rx="40" ry="29" transform="rotate(-9 356 229)" opacity="0.68"/>
+        <ellipse fill="url(#shade)" cx="366" cy="224" rx="6" ry="15" transform="rotate(-6 366 224)" opacity="0.8"/>
+        <ellipse fill="url(#light)" cx="359" cy="221" rx="4" ry="13"/>
+        <ellipse fill="url(#shade)" cx="375" cy="280" rx="58" ry="20" transform="rotate(-6 375 280)" opacity="0.9"/>
+        <ellipse fill="url(#light)" cx="360" cy="261" rx="32" ry="18" transform="rotate(-9 360 261)" opacity="0.92"/>
+        <ellipse fill="url(#light)" cx="368" cy="267" rx="29" ry="17" transform="rotate(-8 368 267)" opacity="0.38"/>
+        <use href="#orbit-cut" transform="translate(346 154) rotate(6) scale(-1.16 1.04)"/>
+        <use href="#orbit-cut" transform="translate(373 152) rotate(-6) scale(0.83 0.97)"/>
+        <ellipse fill="url(#shade)" cx="267" cy="143" rx="47" ry="73" transform="rotate(-6 267 143)" opacity="0.86"/>
+        <ellipse fill="url(#light)" cx="307" cy="189" rx="40" ry="19" transform="rotate(-5 307 189)"/>
+        <ellipse fill="url(#shade)" cx="313" cy="244" rx="31" ry="13" transform="rotate(46 313 244)" opacity="0.6"/>
+        <use href="#lips" transform="translate(365 232) rotate(-3) scale(1.01 0.98)"/>
+        <use href="#nose" transform="translate(358 148) rotate(-14) scale(0.99 1.05)"/>
+        <path fill="url(#dusk)" opacity="0.58" d="M234 113Q299 26 395 88C413 100 425 137 419 161L418 206Q408 256 386 275C370 292 345 285 331 278Q250 240 243 208Z"/>
+        <path fill="url(#under)" opacity="0.86" filter="url(#sfumato)" d="M238 88Q284 62 386 61L420 124L377 103Q307 97 255 171Z"/>
+      </g>
+      <use href="#ear-shell" transform="translate(255 165) rotate(-8) scale(-1.12 1.23)"/>
+      <use href="#volute" transform="translate(218 103) rotate(-17) scale(1.22 1.25)"/>
+      <use href="#volute" transform="translate(248 78) rotate(-21) scale(-1.02 1.34)"/>
+      <use href="#volute" transform="translate(280 62) rotate(16) scale(1.06 1.14)"/>
+      <use href="#volute" transform="translate(327 51) rotate(27) scale(1.14 0.92)"/>
+      <use href="#volute" transform="translate(338 30) rotate(-33) scale(-1.04 1.19)"/>
+      <use href="#volute" transform="translate(388 64) rotate(-22) scale(-1.01 0.82)"/>
+      <use href="#volute" transform="translate(392 85) rotate(-34) scale(-0.63 0.78)"/>
+      <use href="#wave" transform="translate(332 93) rotate(171) scale(1.19 1.34)"/>
+      <use href="#wave" transform="translate(324 84) rotate(-33) scale(0.97 0.87)"/>
+      <use href="#wave" transform="translate(370 50) rotate(24) scale(0.75 0.88)"/>
+    </g>
+    <path fill="url(#ridge)" d="M150 184C212 91 271 55 349 45Q244 74 156 197Z"/>
+    <use href="#leaf" transform="translate(166 170) rotate(-143) scale(1.22 1.25)"/>
+    <use href="#leaf" transform="translate(186 143) rotate(-118) scale(1.05 1.12)"/>
+    <use href="#leaf" transform="translate(218 111) rotate(-101) scale(0.98 1.17)"/>
+    <use href="#leaf" transform="translate(251 86) rotate(-84) scale(0.92 1.09)"/>
+    <use href="#leaf" transform="translate(279 71) rotate(-64) scale(0.81 1)"/>
+    <use href="#leaf" transform="translate(305 59) rotate(-29) scale(0.87 0.94)"/>
+    <use href="#leaf" transform="translate(165 169) rotate(2) scale(1.03 1.16)"/>
+    <use href="#leaf" transform="translate(191 142) rotate(4) scale(0.99 1.04)"/>
+    <use href="#leaf" transform="translate(218 115) rotate(8) scale(1.02 0.91)"/>
+    <use href="#leaf" transform="translate(247 92) rotate(10) scale(0.97 1.01)"/>
+    <use href="#leaf" transform="translate(281 73) rotate(11) scale(0.81 0.81)"/>
+    <use href="#leaf" transform="translate(337 54) rotate(-6) scale(0.83 0.8)"/>
+    <use href="#leaf" transform="translate(366 62) rotate(5) scale(0.89 0.88)"/>
+    <use href="#leaf" transform="translate(397 86) rotate(32) scale(0.73 0.75)"/>
+    <path fill="url(#round)" d="M42 415Q63 353 145 330L194 305Q207 299 221 330Q247 374 330 420Z"/>
+    <path fill="url(#ridge)" d="M62 417Q132 352 191 311Q113 382 108 419ZM124 418Q198 305 211 321Q223 336 230 353Q207 312 172 419Z"/>
+    <path fill="url(#ridge)" d="M181 419Q204 325 226 350Q238 379 294 415Q220 384 221 368Q212 369 213 419Z"/>
+  </g>
+
+  <g id="bust-hera">
+    <path fill="url(#vault)" d="M88 410Q132 347 156 181Q172 53 305 37C422 17 465 103 481 196Q500 326 558 410Z"/>
+    <path fill="url(#flute)" d="M98 401C170 294 142 125 220 86C197 131 193 321 98 401Z"/>
+    <path fill="url(#flute)" d="M137 402Q202 302 187 217Q182 123 237 85C181 219 254 334 137 402Z"/>
+    <path fill="url(#bounce)" d="M439 118Q468 151 490 297L546 399Q440 348 439 118Z"/>
+    <path fill="url(#flute)" opacity="0.57" d="M423 89C460 155 412 324 488 389C439 286 505 231 423 89Z"/>
+    <use href="#throat" transform="translate(2 2)"/>
+    <use href="#mantle" transform="translate(-2 3)"/>
+    <g transform="rotate(4 318 174)">
+      <ellipse fill="url(#vault)" cx="319" cy="171" rx="116" ry="113"/>
+      <use href="#ear-shell" transform="translate(244 176) scale(-1 1.1)"/>
+      <use href="#ear-shell" transform="translate(402 171) scale(1 1.16)"/>
+      <clipPath id="h-face"><path d="M239 143Q251 84 320 82Q379 89 403 143L401 202Q391 251 344 282Q314 307 289 289C256 266 243 231 241 207Z"/></clipPath>
+      <g clip-path="url(#h-face)">
+        <path fill="url(#flesh)" d="M239 143Q251 84 320 82Q379 89 403 143L401 202Q391 251 344 282Q314 307 289 289C256 266 243 231 241 207Z"/>
+        <ellipse fill="url(#light)" cx="296" cy="128" rx="68" ry="59" opacity="0.86"/>
+        <ellipse fill="url(#shade)" cx="363" cy="243" rx="45" ry="62" transform="rotate(31 363 243)" opacity="0.76"/>
+        <ellipse fill="url(#shade)" cx="241" cy="230" rx="28" ry="56" transform="rotate(-28 241 230)" opacity="0.68"/>
+        <ellipse fill="url(#light)" cx="265" cy="202" rx="42" ry="25" transform="rotate(-12 265 202)" opacity="0.96"/>
+        <ellipse fill="url(#light)" cx="358" cy="200" rx="43" ry="23" transform="rotate(-19 358 200)" opacity="0.65"/>
+        <ellipse fill="url(#shade)" cx="330" cy="221" rx="27" ry="16" transform="rotate(49 330 221)" opacity="0.66"/>
+        <ellipse fill="url(#light)" cx="299" cy="246" rx="40" ry="29" transform="rotate(-9 299 246)" opacity="0.68"/>
+        <ellipse fill="url(#shade)" cx="309" cy="241" rx="6" ry="15" transform="rotate(-6 309 241)" opacity="0.8"/>
+        <ellipse fill="url(#light)" cx="302" cy="238" rx="4" ry="13"/>
+        <ellipse fill="url(#shade)" cx="318" cy="297" rx="58" ry="20" transform="rotate(-6 318 297)" opacity="0.9"/>
+        <ellipse fill="url(#light)" cx="303" cy="278" rx="32" ry="18" transform="rotate(-9 303 278)" opacity="0.92"/>
+        <ellipse fill="url(#light)" cx="311" cy="284" rx="29" ry="17" transform="rotate(-8 311 284)" opacity="0.38"/>
+        <use href="#orbit-cut" transform="translate(295 172) rotate(6) scale(-0.99 0.94)"/>
+        <use href="#orbit-cut" transform="translate(326 171) rotate(-6) scale(1.13 1.02)"/>
+        <ellipse fill="url(#light)" cx="266" cy="205" rx="32" ry="16" transform="rotate(-5 266 205)"/>
+        <ellipse fill="url(#shade)" cx="382" cy="150" rx="33" ry="34"/>
+        <use href="#lips" transform="translate(308 249) scale(1.01 0.97)"/>
+        <use href="#nose" transform="translate(311 166) rotate(4) scale(0.99 1.0375)"/>
+        <path fill="url(#dusk)" opacity="0.58" d="M239 143Q251 84 320 82Q379 89 403 143L401 202Q391 251 344 282Q314 307 289 289C256 266 243 231 241 207Z"/>
+        <path fill="url(#under)" opacity="0.93" filter="url(#sfumato)" d="M231 96Q308 60 405 95L408 177Q357 121 312 113Q250 134 232 175Z"/>
+      </g>
+      <use href="#wave" transform="translate(316 109) rotate(165) scale(1.22 -0.96)"/>
+      <use href="#wave" transform="translate(312 99) rotate(169) scale(1.32 -1.14)"/>
+      <use href="#wave" transform="translate(315 106) rotate(16) scale(1.28 0.99)"/>
+      <use href="#wave" transform="translate(315 97) rotate(9) scale(1.37 1.18)"/>
+      <use href="#volute" transform="translate(228 128) rotate(5) scale(0.78 0.99)"/>
+      <use href="#volute" transform="translate(405 116) rotate(-13) scale(-0.8 1.08)"/>
+      <use href="#volute" transform="translate(219 196) rotate(8) scale(0.7 1.24)"/>
+      <use href="#volute" transform="translate(419 194) rotate(-9) scale(-0.74 1.21)"/>
+      <use href="#volute" transform="translate(204 246) rotate(-3) scale(-0.74 1.14)"/>
+      <use href="#volute" transform="translate(430 253) rotate(4) scale(0.82 1.23)"/>
+      <ellipse fill="url(#round)" cx="237" cy="222" rx="9" ry="9"/>
+      <path fill="url(#flute)" d="M237 228C199 288 274 282 237 228Z"/>
+      <ellipse fill="url(#round)" cx="406" cy="220" rx="9" ry="9"/>
+      <path fill="url(#flute)" d="M406 226C373 278 443 285 406 226Z"/>
+      <path fill="url(#round)" d="M211 125L188 52Q313-26 448 46L428 127Q313 58 211 125Z"/>
+      <path fill="url(#ridge)" d="M188 52Q311-31 448 46L446 57Q319-14 190 64Z"/>
+      <path fill="url(#cavity)" d="M202 66Q316-9 434 58L425 108Q318 51 212 110Z"/>
+      <use href="#palmette" transform="translate(225 99) rotate(-19) scale(0.86 0.82)"/>
+      <use href="#palmette" transform="translate(268 83) rotate(-9) scale(1 0.93)"/>
+      <use href="#palmette" transform="translate(316 77) scale(1.14 1.05)"/>
+      <use href="#palmette" transform="translate(365 81) rotate(12) scale(0.99 0.95)"/>
+      <use href="#palmette" transform="translate(405 94) rotate(17) scale(0.84 0.8)"/>
+      <path fill="url(#dusk)" opacity="0.62" d="M202 66Q316-9 434 58L425 108Q318 51 212 110Z"/>
+      <path fill="url(#ridge)" d="M208 111Q323 44 430 108L427 126Q314 63 211 130Z"/>
+      <ellipse fill="url(#round)" cx="220" cy="116" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="232" cy="110" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="244" cy="105" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="256" cy="101" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="268" cy="97" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="280" cy="95" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="292" cy="93" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="304" cy="91" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="316" cy="91" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="328" cy="91" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="340" cy="93" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="352" cy="95" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="364" cy="97" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="376" cy="101" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="388" cy="105" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="400" cy="110" rx="3.8" ry="4"/>
+      <ellipse fill="url(#round)" cx="412" cy="116" rx="3.8" ry="4"/>
+    </g>
+  </g>
+
+  <g id="bust-hermes">
+    <use href="#throat" transform="translate(20 0)"/>
+    <path fill="url(#flute)" opacity="0.76" filter="url(#sfumato)" d="M298 323Q355 302 403 208Q366 318 271 364Z"/>
+    <path fill="url(#tuft)" d="M199 144L366 71Q468 115 438 223Q424 268 361 253L290 189Z"/>
+    <use href="#volute" transform="translate(421 119) rotate(-14) scale(1.15 1.32)"/>
+    <use href="#volute" transform="translate(427 167) scale(-1.14 1.34)"/>
+    <use href="#volute" transform="translate(397 184) rotate(-8) scale(-1.01 1.19)"/>
+    <use href="#volute" transform="translate(373 202) rotate(-5) scale(0.81 0.93)"/>
+    <path fill="var(--stone-0)" opacity="0.98" filter="url(#sfumato)" d="M278 249L370 220L333 282L289 314Z"/>
+    <g transform="rotate(6 316 194)">
+      <clipPath id="m-face"><path d="M217 122L351 111L372 183Q355 236 339 248Q319 267 265 293C251 300 227 301 226 287Q224 278 228 271Q229 266 221 262Q217 258 222 254Q208 249 217 242Q224 235 218 228Q195 229 193 222Q193 217 202 204L218 174Q219 170 213 165Q208 159 217 122Z"/></clipPath>
+      <g clip-path="url(#m-face)">
+        <path fill="url(#flesh)" d="M217 122L351 111L372 183Q355 236 339 248Q319 267 265 293C251 300 227 301 226 287Q224 278 228 271Q229 266 221 262Q217 258 222 254Q208 249 217 242Q224 235 218 228Q195 229 193 222Q193 217 202 204L218 174Q219 170 213 165Q208 159 217 122Z"/>
+        <ellipse fill="url(#light)" cx="239" cy="149" rx="44" ry="42"/>
+        <ellipse fill="url(#shade)" cx="340" cy="164" rx="78" ry="70" transform="rotate(-13 340 164)" opacity="0.9"/>
+        <ellipse fill="url(#shade)" cx="299" cy="241" rx="37" ry="50" transform="rotate(35 299 241)" opacity="0.87"/>
+        <ellipse fill="url(#light)" cx="273" cy="203" rx="51" ry="25" transform="rotate(-13 273 203)" opacity="0.93"/>
+        <ellipse fill="url(#light)" cx="237" cy="246" rx="34" ry="30"/>
+        <ellipse fill="url(#light)" cx="243" cy="280" rx="34" ry="21" transform="rotate(-4 243 280)"/>
+        <ellipse fill="url(#shade)" cx="243" cy="267" rx="23" ry="9" transform="rotate(-8 243 267)"/>
+        <ellipse fill="url(#shade)" cx="232" cy="232" rx="17" ry="10"/>
+        <use href="#orbit-cut" transform="translate(231 176) rotate(-7) scale(1.05 1.04)"/>
+        <path fill="var(--stone-0)" opacity="0.6" filter="url(#sfumato)" d="M232 185L256 227L226 235L207 216Z"/>
+        <path fill="url(#bridge)" d="M217 165L230 183Q224 210 244 219L222 230L193 222Z"/>
+        <path fill="url(#light)" d="M219 169L227 187L208 226L190 219Z"/>
+        <ellipse fill="url(#round)" cx="233" cy="220" rx="13" ry="8"/>
+        <path fill="url(#bounce)" d="M191 220Q209 225 221 220Q234 227 245 219Q240 233 223 230L191 226Z"/>
+        <path fill="var(--stone-0)" d="M218 227Q229 216 238 222Q228 223 224 228Z"/>
+        <ellipse fill="url(#shade)" cx="228" cy="232" rx="19" ry="6" transform="rotate(2 228 232)"/>
+        <path fill="url(#bounce)" d="M209 245Q219 235 225 240L263 251Q237 247 220 253Z"/>
+        <path fill="var(--stone-0)" d="M211 250Q224 245 238 249L266 251L218 254Z"/>
+        <path fill="url(#lip)" d="M218 253Q239 249 260 253Q230 269 219 260Z"/>
+        <ellipse fill="url(#light)" cx="230" cy="255" rx="11" ry="4"/>
+        <ellipse fill="url(#shade)" cx="262" cy="253" rx="10" ry="7"/>
+        <path fill="url(#under)" opacity="0.83" filter="url(#sfumato)" d="M188 120L300 86L353 123L322 201Q286 124 193 165Z"/>
+      </g>
+      <use href="#ear-shell" transform="translate(338 177) rotate(8) scale(1.22 1.19)"/>
+      <use href="#volute" transform="translate(232 95) rotate(12) scale(1.01 0.8)"/>
+      <use href="#volute" transform="translate(273 90) rotate(8) scale(1.12 0.85)"/>
+      <use href="#volute" transform="translate(303 91) rotate(-7) scale(-1.04 1.04)"/>
+      <use href="#volute" transform="translate(324 134) rotate(-7) scale(0.8 0.95)"/>
+    </g>
+    <use href="#feather" transform="translate(244 110) rotate(22) scale(-0.83 0.79)"/>
+    <use href="#feather" transform="translate(234 114) rotate(14) scale(-0.82 0.73)"/>
+    <use href="#feather" transform="translate(230 119) rotate(5) scale(-0.7 0.8)"/>
+    <path fill="url(#vault)" d="M181 110C216-9 389 0 437 128L478 154Q399 174 326 128Q245 83 170 125Z"/>
+    <path fill="url(#ridge)" d="M182 115C221 65 318 70 415 114Q338 91 301 98L177 136Z"/>
+    <path fill="var(--stone-1)" d="M133 129Q224 72 351 115L482 146Q471 190 387 167Q239 90 166 140Z"/>
+    <path fill="url(#ridge)" d="M129 126Q226 56 368 110L495 144Q484 156 471 155C333 123 254 74 151 140Z"/>
+    <path fill="url(#ridge)" d="M130 124Q214 66 344 104Q224 81 130 133Z"/>
+    <use href="#feather" transform="translate(377 143) scale(0.74 0.84)"/>
+    <use href="#feather" transform="translate(378 142) rotate(-6) scale(0.88 0.97)"/>
+    <use href="#feather" transform="translate(376 139) rotate(-13) scale(1.01 0.92)"/>
+    <use href="#feather" transform="translate(380 138) rotate(-20) scale(1.07 1.04)"/>
+    <use href="#feather" transform="translate(379 140) rotate(-27) scale(1.17 1.09)"/>
+    <use href="#leaf" transform="translate(390 131) rotate(-29) scale(0.98 1.29)"/>
+    <use href="#leaf" transform="translate(401 135) rotate(-15) scale(0.98 1.05)"/>
+    <use href="#leaf" transform="translate(397 138) rotate(3) scale(1.08 1)"/>
+    <use href="#pin" transform="translate(388 133) scale(0.95 0.95)"/>
+    <path fill="url(#round)" d="M221 420Q368 364 416 298C455 290 475 333 511 337Q562 350 589 414Z"/>
+    <path fill="url(#ridge)" d="M225 415Q312 370 394 338Q333 372 441 307Q410 381 225 415Z"/>
+    <path fill="url(#ridge)" d="M308 420Q454 313 469 320L493 341Q432 315 375 420Z"/>
+    <path fill="url(#ridge)" d="M398 420Q450 333 515 345Q472 350 450 420Z"/>
+  </g>
+
+</svg>
+
+<!-- =====================================================================
+     SITE
+     ===================================================================== -->
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- =========================== 1. BOOT / #top =========================== -->
+<div id="top" tabindex="-1">
+  <div class="boot" id="boot" role="dialog" aria-label="NULLWARD intro sequence">
+    <div class="boot__inner">
+      <pre class="skull skull--m" id="boot-skull" aria-hidden="true">       .-========-.
+     .'     / /    '.
+    /      / /       \
+   |   ___    ____    |
+   |  /###\  /####\   |
+   |  \###/  \####/   |
+    \  --- /\  ---   /
+     '.__ /##\ ____.'
+        |  --  |
+        |+|+|+||
+        '-====-'</pre>
+      <p class="boot__word">NULLWARD</p>
+      <div class="boot__log">
+        <p class="boot__line">[01]  Carrier found.</p>
+        <p class="boot__line">[02]  Orris archive mounted.</p>
+        <p class="boot__line">[03]  Witness channel open.</p>
+      </div>
+      <div class="boot__bar" aria-hidden="true"><i></i></div>
+    </div>
+    <button class="boot__skip" type="button" id="boot-skip">SKIP INTRO</button>
+  </div>
+</div>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__bar">
+    <a class="logo" href="#top"><svg class="logo__mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span class="logo__word">NULLWARD</span></a>
+    <nav class="nav" id="menu" aria-label="Primary">
+      <a href="#statement">STATEMENT</a>
+      <a href="#files">FILES</a>
+      <a href="#feed">FEED</a>
+      <a class="nav__play" href="https://open.spotify.com/track/28drn6tQo95MRvO0jQEo5C?si=268bd8031feb4f74" target="_blank" rel="noopener" aria-label="Play on Spotify" title="Play"><svg width="11" height="11" aria-hidden="true"><use href="#i-play"/></svg></a>
+    </nav>
+    <div class="tools">
+      <a class="btn btn--ghost" href="#release">DOWNLOAD</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-btn__open">MENU</span><span class="menu-btn__close">CLOSE</span>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="cross" id="cross" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+
+<main id="main" tabindex="-1">
+
+<!-- ======================= 2. INTERCEPT / #intercept ======================= -->
+<section class="hero" id="intercept" data-live data-crosshair aria-labelledby="hero-title">
+  <div class="wrap grid hero__main">
+    <div class="hero__text">
+      <p class="kicker"><span class="kicker__rule" aria-hidden="true"></span>TRANSMISSION 014&nbsp;&nbsp;/&nbsp;&nbsp;ORRIS CITY</p>
+      <h1 class="hero__title" id="hero-title" data-split>THE CITY<br>HAS YOUR<br><span class="accent">FACE.</span></h1>
+
+      <div class="hero__visual" data-crosshair role="img" aria-label="A glitching halftone skull surrounded by neon stickers of a surveillance camera, an unlocked phone, a cassette and a pixel heart, with a spray-painted NULLWARD tag over scrolling code.">
+        <canvas id="signal-feed" aria-hidden="true"></canvas>
+        <div class="hero__collage" aria-hidden="true">
+          <!-- Screen-printed backing, torn checker tape and registration marks. -->
+          <svg viewBox="0 0 600 600" focusable="false">
+            <defs>
+              <pattern id="screen-dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                <circle cx="3.5" cy="3.5" r="2" class="f-ink"/>
+              </pattern>
+              <pattern id="checks" width="24" height="24" patternUnits="userSpaceOnUse">
+                <rect width="24" height="24" class="f-ink"/>
+                <path class="f-paper" d="M0 0H12V12H0ZM12 12H24V24H12Z"/>
+              </pattern>
+            </defs>
+            <path class="f-alarm" d="M74 339L223 205 186 221 391 68 361 123 472 100 410 146 549 117 387 254
+              432 244 257 414 264 388 114 476 180 384 104 408 153 348Z"/>
+            <path fill="url(#screen-dots)" d="M65 344L391 68 360 124 549 117 266 382 105 484Z"/>
+            <path class="f-2" d="M41 327L300 180 287 199 525 134 457 216 550 196 353 366 399 356 178 485 209 428 56 465 188 346Z"/>
+            <path class="k-signal" stroke-width="3" d="M78 378C11 238 439 57 488 161S204 512 124 450
+              C35 381 247 215 425 175"/>
+            <path fill="url(#checks)" transform="rotate(-21 321 142)" d="M226 118H415L407 130 418 142 411 154 417 166H224L233 156 222 149 231 137Z"/>
+            <path class="f-acid" d="M100 282L105 302 126 307 105 312 100 335 95 312 73 307 95 302Z
+              M522 391L527 410 546 416 527 421 522 440 517 421 497 416 517 411Z"/>
+            <path class="f-paper" d="M133 269L136 280 148 284 136 287 133 300 130 287 118 284 130 280Z
+              M545 371L548 383 561 386 548 389 545 402 542 389 530 386 542 383Z"/>
+            <path class="k-trace" stroke-width="5" d="M288 82L305 98M287 100L307 79M57 355L71 369M56 370L72 354"/>
+          </svg>
+
+          <!-- Pivoting street camera with a cut cable and a broken feed. -->
+          <svg class="sticker--camera" viewBox="0 0 280 210" focusable="false">
+            <path class="f-paper" d="M16 50L49 22 178 13 238 35 230 75 217 119 156 141 132 137 129 159
+              113 176 79 182 74 199 24 195 24 128 56 124 37 111Z"/>
+            <path class="k-ink" stroke-width="12" d="M42 94C13 140 95 158 83 111M61 164H103L119 149V117"/>
+            <path class="k-signal" stroke-width="5" d="M61 164H103L119 149V117"/>
+            <path class="f-ink" d="M31 130H63L72 142V191L31 187ZM40 44L164 33 222 46 210 108 158 132 53 110Z"/>
+            <path class="f-trace" d="M37 136H53V181H37ZM56 138L65 145V182L56 179ZM58 67L157 61 158 118 62 104Z"/>
+            <path fill="url(#screen-dots)" d="M62 78L150 81 158 118 63 103Z"/>
+            <circle cx="44" cy="145" r="3" class="f-ink"/><circle cx="44" cy="173" r="3" class="f-ink"/>
+            <circle cx="117" cy="127" r="16" class="f-ink"/><circle cx="117" cy="127" r="9" class="f-alarm"/>
+            <path class="k-ink" stroke-width="4" d="M113 131L121 123"/>
+            <path class="f-signal" stroke="var(--ink)" stroke-width="6" d="M27 52L53 30 174 20 229 40 219 63 174 57 153 94 41 85Z"/>
+            <path class="f-paper" d="M39 51L56 34 171 24 211 39 67 46Z"/>
+            <path class="f-ink" d="M30 50L198 41 165 50 156 66 153 53 45 56 44 73Z
+              M59 61H66L61 76H54ZM71 61H78L73 76H66ZM83 61H90L85 76H78Z"/>
+            <path class="f-ink" d="M103 61H144V77H103Z"/>
+            <path class="f-acid" d="M108 65H116V73H108ZM120 65H140V68H120ZM120 71H132V73H120Z"/>
+            <ellipse cx="186" cy="85" rx="34" ry="40" class="f-ink"/>
+            <ellipse cx="188" cy="84" rx="25" ry="31" class="f-alarm"/>
+            <ellipse cx="191" cy="84" rx="18" ry="23" class="f-ink"/>
+            <path class="f-paper" d="M174 72Q178 55 194 59L190 64Q182 64 174 72Z"/>
+            <g class="sticker__spark">
+              <path class="f-acid" d="M178 76L183 71 203 92 198 97ZM177 93L200 69 205 74 183 99Z
+                M223 33L245 4 243 26 263 13 232 55 237 33Z"/>
+              <path class="f-alarm" d="M237 69L277 55 267 69 274 76 237 78 256 70ZM215 87H251V94H215Z"/>
+              <path class="f-signal" d="M199 84H238V88H199ZM249 85H265V90H249Z"/>
+            </g>
+          </svg>
+
+          <!-- A fictional pocket terminal. The segmented meter fills beneath the lock. -->
+          <svg class="sticker--phone" viewBox="0 0 166 288" focusable="false">
+            <rect x="11" y="10" width="148" height="270" rx="23" class="f-signal" stroke="var(--ink)" stroke-width="6"/>
+            <rect x="6" y="5" width="145" height="265" rx="20" class="f-ink" stroke="var(--paper)" stroke-width="7"/>
+            <path class="f-trace" d="M154 50H161V83H154ZM154 90H161V114H154Z"/>
+            <path class="k-paper" stroke-width="4" d="M62 19H89M57 255H100"/>
+            <circle cx="100" cy="19" r="3" class="f-trace"/>
+            <rect x="19" y="30" width="119" height="211" rx="5" class="f-alarm"/>
+            <path fill="url(#screen-dots)" d="M19 34H138V83L19 172Z"/>
+            <path class="f-ink" d="M19 183L138 156V241H19ZM19 43H138V64H19Z"/>
+            <path class="f-paper" d="M28 50H32V58H28ZM35 47H39V58H35ZM42 45H46V58H42ZM106 49H124V57H106ZM125 51H129V55H125Z"/>
+            <path class="k-ink" stroke-width="21" d="M62 114V95A22 22 0 1 1 106 95"/>
+            <path fill="none" stroke="var(--acid)" stroke-width="9" d="M62 114V95A22 22 0 1 1 106 95"/>
+            <path class="f-acid" stroke="var(--ink)" stroke-width="7" d="M42 109H111V157H42Z"/>
+            <path class="f-ink" d="M69 144L72 134A8 8 0 1 1 81 134L84 144Z"/>
+            <path class="f-signal" d="M29 91H53V96H29ZM94 117H135V122H94ZM101 126H124V129H101Z"/>
+            <path class="f-paper" d="M25 140H51V144H25ZM117 82H138V86H117Z"/>
+            <text x="29" y="199" class="f-paper" font-family="monospace" font-size="18" font-weight="bold" letter-spacing="1">LINK_014</text>
+            <path class="f-2" d="M30 209H126V226H30Z"/>
+            <path class="f-acid sticker__meter" d="M30 209H126V226H30Z"/>
+            <path stroke="var(--ink)" stroke-width="3" d="M42 209V226M54 209V226M66 209V226M78 209V226M90 209V226M102 209V226M114 209V226"/>
+          </svg>
+
+          <!-- Mixtape with independent winding hubs. -->
+          <svg class="sticker--tape" viewBox="0 0 240 166" focusable="false">
+            <rect x="7" y="7" width="226" height="152" rx="12" class="f-ink" stroke="var(--paper)" stroke-width="8"/>
+            <rect x="14" y="14" width="212" height="138" rx="6" class="f-alarm"/>
+            <path fill="url(#screen-dots)" d="M14 69L226 110V152H14Z"/>
+            <rect x="26" y="24" width="188" height="90" rx="8" class="f-paper" stroke="var(--ink)" stroke-width="5"/>
+            <path class="f-signal" d="M29 60H211V103Q211 111 202 111H38Q29 111 29 103Z"/>
+            <path class="f-ink" d="M29 54H211V59H29ZM29 93H211V99H29ZM34 31H58V50H34Z"/>
+            <path class="f-acid" fill-rule="evenodd" d="M38 48L43 33H49L54 48H49L48 45H44L43 48ZM45 42H47L46 38Z"/>
+            <path class="k-ink" stroke-width="4" d="M68 46L78 33 76 44 90 36 86 47 103 34 101 46 114 35M124 47L139 33M135 47L150 33M146 47L161 33"/>
+            <rect x="48" y="63" width="144" height="43" rx="21" class="f-ink"/>
+            <path class="f-trace" d="M97 74H143V95H97Z"/>
+            <path class="f-2" d="M97 74H116Q122 84 116 95H97ZM143 74H138Q133 84 138 95H143Z"/>
+            <defs>
+              <g id="tape-hub">
+                <circle r="15" class="f-paper"/><circle r="9" class="f-ink"/>
+                <path class="f-ink" d="M-2 -14H2V14H-2ZM-14 -2H14V2H-14Z"/>
+              </g>
+            </defs>
+            <g transform="translate(71 84)"><use href="#tape-hub" class="sticker__reel"/></g>
+            <g transform="translate(169 84)"><use href="#tape-hub" class="sticker__reel"/></g>
+            <path class="f-ink" d="M42 154L53 122H187L198 154Z"/>
+            <path class="f-trace" d="M52 150L60 129H180L188 150Z"/>
+            <path class="f-ink" d="M66 138H75V147H66ZM165 138H174V147H165ZM89 134H101V142H89ZM139 134H151V142H139Z"/>
+          </svg>
+
+          <!-- The original clipped print keeps its own animation clock. -->
+          <svg class="hero__skull" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="bone-dots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <circle cx="5" cy="5" r="3.7" class="f-ink"/>
+              </pattern>
+              <pattern id="bone-grain" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <circle cx="3.5" cy="3.5" r="1.7" class="f-2"/>
+              </pattern>
+
+              <!-- Two separate bones leave open space beneath the cheek arches. -->
+              <path id="bone-outline" d="M88 220L96 165Q108 112 164 76L220 51 278 42 336 44 384 54 401 64 393 68 417 70
+                Q490 107 507 181L515 234 501 280 480 317 496 352 481 383 422 399 402 417 391 460 354 475 305 481 249 477
+                208 465 196 426 177 403 117 387 99 351 118 319 97 281Z
+                M140 407L173 419 193 470 226 485 295 493 356 487 406 465 425 414 460 400 450 453 426 498 359 551
+                324 559 268 558 237 550 168 500 148 458Z"/>
+              <path id="orbit" d="M131 279L146 245 179 224 220 236 281 270 269 310 246 333 197 347 156 334 137 310Z"/>
+              <g id="bone-print" transform="rotate(-6 300 300)">
+                <use id="bone-red" href="#bone-outline" class="f-alarm" x="13" y="6"/>
+                <use id="bone-cyan" href="#bone-outline" class="f-signal" x="-12" y="-4"/>
+                <use href="#bone-outline" class="f-paper" stroke="var(--ink)" stroke-width="7" stroke-linejoin="bevel"/>
+
+                <!-- Cut planes, coarse screens and broken ink on the dome. -->
+                <path class="f-4" d="M94 218L103 167 131 120 192 73 159 122 147 161 150 187 206 207 147 214 112 267Z"/>
+                <path class="f-trace" d="M347 51L403 72 441 93 483 145 504 229 477 300 442 313 458 246 433 201 453 177 412 121Z"/>
+                <path fill="url(#bone-dots)" d="M353 51L404 71Q485 105 502 184L508 237 481 308 457 243 405 204 423 179 395 115Z"/>
+                <path fill="url(#bone-grain)" d="M98 222L108 159 143 111 222 59 296 49 223 84 171 145 170 179 240 221 154 213 108 257Z
+                  M312 59L358 59 423 146 405 188 359 218 382 175 368 120Z"/>
+                <path class="f-ink" d="M119 178L145 126 188 100 163 128 200 104 155 152 142 184 174 193 126 187 111 222Z
+                  M406 104L461 143 460 160 479 183 475 206 446 198 457 180 438 142Z
+                  M343 48L313 100 339 93 294 161 301 129 263 144 302 119 325 101 296 110 323 46Z
+                  M303 129L287 117 243 110 275 110 263 93 285 112Z
+                  M185 170L273 210 287 244 257 216 202 195 230 201Z
+                  M324 221L393 180 355 215 387 207 308 256Z"/>
+                <path class="f-alarm" d="M330 48L304 103 329 98 313 116 348 89 319 94 348 49Z"/>
+                <path class="f-signal" d="M99 199L121 148 104 238 131 211 114 265Z"/>
+                <path class="f-ink" d="M103 262L151 212 195 213 158 232 128 282 129 322Z
+                  M490 268L467 229 421 216 458 246 466 298 483 310Z
+                  M121 325L157 363 224 356 183 379 208 409 171 388 128 379 109 351Z
+                  M473 320L438 355 381 355 415 378 394 413 433 385 473 376 487 351Z"/>
+                <path class="f-trace" d="M143 354L199 365 160 370 119 345 123 339Z
+                  M389 351L443 333 467 311 439 348 421 357Z"/>
+                <path fill="url(#bone-dots)" d="M133 333L191 345 231 334 213 359 166 363Z
+                  M368 337L440 329 407 354 381 367 401 403 365 424 345 378Z
+                  M204 383L248 348 239 393 222 411Z"/>
+
+                <!-- Ragged brow shadows, a painted cancellation and a broken signal. -->
+                <use href="#orbit" class="f-signal" transform="translate(-7 5)"/>
+                <use href="#orbit" class="f-ink"/>
+                <g transform="translate(602 -4) scale(-1 1)">
+                  <use href="#orbit" class="f-alarm" transform="translate(-9 6)"/>
+                  <use href="#orbit" class="f-ink"/>
+                </g>
+                <path class="f-ink" d="M170 220L253 239 291 282 282 298 270 276Z
+                  M306 286L342 241 426 218 333 270 318 299Z
+                  M298 303L310 319 339 381 327 396 301 382 276 397 261 385 270 354Z"/>
+                <path class="f-signal" d="M296 318L273 381 286 370Z
+                  M339 284L427 260 410 279 354 289Z M385 290H449V295H385Z M345 298H375V302H345Z"/>
+                <path class="f-alarm" d="M312 333L333 379 322 381Z
+                  M158 244L177 249 253 321 225 312 235 328 185 279 191 291Z
+                  M152 313L221 254 244 250 207 285 226 275 169 321 178 308Z
+                  M161 233L167 236 172 245 163 242Z M233 329L240 333 239 341Z"/>
+                <path class="f-paper" d="M360 281L410 269 396 279Z M149 311L184 286 168 301Z"/>
+
+                <!-- Broken enamel and the lower jaw. -->
+                <path class="f-ink" d="M203 411L231 427 247 413 268 425 282 417 305 425 324 415 342 423 361 408 376 417
+                  396 404 388 458 348 474 301 481 250 475 213 462Z"/>
+                <path class="f-5" d="M211 426L226 436 232 463 217 457Z M233 434L247 425 255 469 238 464Z
+                  M255 425L275 431 279 471 262 468Z M282 428L299 433 298 474 284 472Z
+                  M307 432L326 425 322 470 305 474Z M333 430L348 424 343 466 328 469Z
+                  M355 421L368 418 363 460 349 466Z M375 425L388 416 381 453 368 459Z"/>
+                <path class="f-trace" d="M151 422L185 470 247 515 306 530 358 516 403 487 378 519 340 548 261 549 175 495Z"/>
+                <path fill="url(#bone-dots)" d="M159 441L219 497 273 516 346 513 413 477 352 545 265 552 195 509Z"/>
+                <path class="f-ink" d="M184 469L229 488 303 491 373 481 412 460 380 497 347 512 302 521 251 517 222 502Z"/>
+                <path class="f-paper" d="M214 484L232 490 236 504 226 499Z M239 491L255 494 259 509 242 505Z
+                  M262 494L278 496 280 513 264 510Z M285 497H300V515L286 514Z M307 497L322 495 321 512 307 515Z
+                  M329 495L344 492 342 507 328 511Z M351 491L366 486 361 501 349 505Z M373 483L391 475 377 494 367 498Z"/>
+                <path class="f-ink" d="M166 449L176 477 209 511 177 490Z M389 512L429 445 422 473 441 438 423 491Z
+                  M231 536L278 543 259 547Z M346 540L370 526 357 543Z"/>
+              </g>
+
+              <!-- Complementary cutouts keep displaced bands transparent at the edges. -->
+              <clipPath id="print-base">
+                <rect width="600" height="163"/><rect y="177" width="600" height="79"/>
+                <rect y="279" width="600" height="14"/><rect y="298" width="600" height="95"/>
+                <rect y="402" width="600" height="61"/><rect y="475" width="600" height="125"/>
+              </clipPath>
+              <clipPath id="print-high">
+                <rect y="163" width="600" height="14"/><rect y="293" width="600" height="5"/>
+                <rect y="393" width="600" height="9"/>
+              </clipPath>
+              <clipPath id="print-low">
+                <rect y="256" width="600" height="23"/><rect y="463" width="600" height="12"/>
+              </clipPath>
+            </defs>
+            <g class="hero__print">
+              <use href="#bone-print" clip-path="url(#print-base)"/>
+              <g class="hero__high"><use href="#bone-print" clip-path="url(#print-high)" transform="translate(-14 0)"/></g>
+              <g class="hero__low"><use href="#bone-print" clip-path="url(#print-low)" transform="translate(9 0)"/></g>
+              <path class="f-alarm" d="M40 166H155V172H40Z M15 166H33V172H15Z M434 268H575V275H434Z M412 460H488V464H412Z"/>
+              <path class="f-signal" d="M42 282H149V285H42Z M60 293H108V298H60Z M107 398H167V408H107Z M475 177H551V181H475Z"/>
+            </g>
+          </svg>
+
+          <!-- Pixel heart and a bolt cut through its center. -->
+          <svg class="sticker--heart" viewBox="0 0 130 120" focusable="false">
+            <g class="sticker__beat" stroke-linejoin="miter">
+              <path class="f-signal" stroke="var(--ink)" stroke-width="6" d="M15 27H25V17H55V27H75V17H105V27H115V37H125V67H115V77H105V87H95V97H85V107H75V117H55V107H45V97H35V87H25V77H15V67H5V37H15Z"/>
+              <path class="f-alarm" stroke="var(--ink)" stroke-width="8" d="M15 23H25V13H55V23H65V33H75V23H85V13H105V23H115V33H125V53H115V63H105V73H95V83H85V93H75V103H55V93H45V83H35V73H25V63H15V53H5V33H15Z"/>
+              <path class="f-paper" d="M20 33H30V23H47V33H30V44H20Z"/>
+              <path class="f-acid" stroke="var(--ink)" stroke-width="5" d="M73 4H94L71 44H90L46 91 59 57H43Z"/>
+            </g>
+          </svg>
+
+          <!-- Hand-cut NULLWARD lettering. One drawing for all three ink passes. -->
+          <svg class="sticker--tag" viewBox="0 0 400 152" focusable="false">
+            <defs>
+              <path id="tag-letters" fill-rule="evenodd" d="
+                M12 101L27 29 42 24 50 65 63 15 77 12 54 100 43 104 35 60 25 96Z
+                M79 30L94 25 80 80 91 74 105 22 119 20 101 88 76 100 64 92Z
+                M123 23L139 18 122 81 142 75 138 92 103 100Z
+                M159 14L174 9 156 79 177 73 173 91 138 98Z
+                M180 27L195 21 190 68 209 28 219 25 216 66 234 17 250 12 217 96 203 99 205 62 187 99 175 94Z
+                M221 99L257 23 277 16 271 93 255 99 258 77 246 80 238 94Z
+                M251 66L260 64 263 40Z
+                M274 98L292 31 286 33 288 20 323 14 336 27 327 54 310 64 324 99 306 93 297 65 289 94Z
+                M301 51L315 44 320 29 306 32Z
+                M324 94L342 28 337 29 338 16 368 13 389 35 380 69 344 96Z
+                M344 77L366 61 372 39 357 28Z"/>
+            </defs>
+            <path class="f-ink" d="M13 73L29 41 137 28 159 7 151 30 365 9 397 36 373 88 270 106 279 98 114 118 126 108 3 116 27 97Z"/>
+            <path class="f-alarm" d="M5 120L57 101 356 87 396 100 323 102 331 106 275 105 274 125Q269 137 267 122L266 106
+              84 117 83 141Q78 152 76 140L75 118 42 118 49 115Z"/>
+            <use href="#tag-letters" class="f-ink" stroke="var(--ink)" stroke-width="12" transform="translate(3 3)"/>
+            <use href="#tag-letters" class="f-alarm sticker__paint" x="5" y="5"/>
+            <use href="#tag-letters" class="f-acid" stroke="var(--ink)" stroke-width="3"/>
+            <path class="f-acid" d="M31 112Q158 90 370 99L325 104 336 101 173 107 171 135Q168 145 165 137L164 107 123 110 121 123 118 110Z
+              M10 60L36 52 5 68ZM372 74L396 64 382 77ZM47 21L43 6 53 17Z"/>
+            <path class="f-ink" d="M63 86L97 77 78 84ZM118 54L131 48 120 56ZM192 47L222 37 204 45ZM294 76L319 70 305 76ZM342 42L364 35 345 43Z"/>
+            <circle cx="160" cy="120" r="2" class="f-acid"/><circle cx="288" cy="113" r="3" class="f-alarm"/>
+            <circle cx="24" cy="126" r="3" class="f-alarm"/><circle cx="389" cy="84" r="4" class="f-acid"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero__body">
+        <p class="hero__lede">You crossed the street at 23:17. By 23:18, the city had decided where you were going.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#release">DOWNLOAD <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          <a class="btn btn--ghost" href="#files">OPEN THE FILES <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+          <a class="link" href="#statement">Meet the creator</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero__strip">
+    <p>04 / NORTH VIADUCT</p>
+    <p class="hero__time">23:17:08</p>
+    <a class="hero__trace" href="#statement">SCROLL TO TRACE <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+  </div>
+</section>
+
+<!-- whisper: one late-night line between chapters; edit or delete freely -->
+<div class="wrap whisper whisper--right"><p class="whisper__line">The city never sleeps. It just closes its eyes and keeps recording.</p></div>
+
+<!-- ========================= 3. THE TOOL / #tool ========================= -->
+<section class="chapter tool" id="tool" data-live aria-labelledby="tool-title">
+  <div class="wrap">
+    <p class="label"><span class="label__txt" data-decode>THE TOOL</span></p>
+    <h2 class="title" id="tool-title" data-split>WE BUILT A WITNESS.</h2>
+    <div class="grid tool__grid">
+      <div class="tool__intro">
+        <p class="tool__lede">An open-source AI copilot for hackathons, coding marathons and online meetings. A small window floats above everything you have open. It reads your screen, hears the call, and answers in a panel you drive from the keyboard.</p>
+        <dl class="fields tool__facts">
+          <div class="fields__row"><dt>FOR</dt><dd>Hackathon teams on the clock. Remote workers in back-to-back calls. Anyone who shares a screen.</dd></div>
+          <div class="fields__row"><dt>RUNS ON</dt><dd>Windows 10 (build 19041+) or 11. Node 22.12+.</dd></div>
+          <div class="fields__row"><dt>START</dt><dd><span><code>npm start</code>, or the included start script.</span></dd></div>
+        </dl>
+      </div>
+      <dl class="tool__spec">
+        <div class="tool__row"><dt>SEES</dt><dd>Captures what is on your screen and passes it to the model you choose.</dd></div>
+        <div class="tool__row"><dt>HEARS</dt><dd>Your mic and the system audio, transcribed and sent along with the screen.</dd></div>
+        <div class="tool__row"><dt>OFF THE SHARE</dt><dd>Excluded from screen capture. Zoom, Meet and Teams show the window underneath, not the overlay.</dd></div>
+        <div class="tool__row"><dt>CLICK-THROUGH</dt><dd>On by default. The mouse goes straight to the app below; the overlay never takes a click.</dd></div>
+        <div class="tool__row"><dt>KEYS ONLY</dt><dd>Show, hide, ask and scroll from keyboard shortcuts. Your hands stay where they were.</dd></div>
+        <div class="tool__row"><dt>YOUR KEYS</dt><dd>Bring your own OpenAI, Gemini or Deepgram key. Keys stay on your machine.</dd></div>
+      </dl>
+    </div>
+    <p class="sign tool__sign">It hears what you hear. Tell the people on the call.</p>
+  </div>
+</section>
+
+<!-- whisper: one late-night line between chapters; edit or delete freely -->
+<div class="wrap whisper whisper--left"><p class="whisper__line">Everybody&rsquo;s watching. Nobody&rsquo;s looking.</p></div>
+
+<!-- ======================= 4. MANIFESTO / #statement ======================= -->
+<section class="chapter statement" id="statement" tabindex="-1" data-live aria-labelledby="statement-title">
+  <div class="wrap">
+    <p class="label"><span class="label__txt" data-decode>THE CREATOR</span></p>
+    <h2 class="title" id="statement-title" data-split>SHE MADE THIS.<br class="br-narrow"> YOU'RE WELCOME.</h2>
+    <div class="grid statement__grid">
+      <div class="statement__art">
+        <span class="statement__num" aria-hidden="true">014</span>
+        <div class="stamp">
+          <pre class="skull skull--s" aria-hidden="true">   .-----.
+  /  / /  \
+ |  X   X  |
+  \__ ^ __/
+    |###|
+    '---'</pre>
+          <p class="stamp__cap">DREAM GIRL / CREATOR</p>
+        </div>
+      </div>
+      <div class="statement__copy">
+        <p>Every legend starts in a meeting that should have been an email. Hers ran ninety minutes, had four people fighting over one slide, and a man who said &ldquo;quick question&rdquo; eleven times.</p>
+        <p>Dream Girl did not suffer quietly. She closed the call, opened a terminal and built a window that floats above everything, reads the screen, hears the room and has the answer ready before anyone finishes asking.</p>
+        <p>Hackathons at 3 a.m. Standups that never stand up. Calls where the camera is on and the soul is off. She saw all of it and chose violence: a keyboard shortcut.</p>
+        <p>She built it for herself. Then, in an act of generosity historians will argue about for centuries, she gave it to you. Free. Open source. No sign-up. You don&rsquo;t have to thank her. You should, though.</p>
+        <p class="sign">Built by Dream Girl. Bow accordingly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- whisper: one late-night line between chapters; edit or delete freely -->
+<div class="wrap whisper whisper--right"><p class="whisper__line">She wore the night like armor and the morning like an alibi.</p></div>
+
+<!-- ======================== 5. PROFILER / #files ======================== -->
+<section class="chapter files" id="files" tabindex="-1" data-live aria-labelledby="files-title">
+  <div class="wrap">
+    <div class="files__head">
+      <h2 class="title" id="files-title" data-split>SIX PEOPLE. SIX VERDICTS.</h2>
+      <p class="files__intro">These are the city's predictions. Read what it left out.</p>
+    </div>
+    <!-- destination for #tpl-profiles -->
+    <div class="sheet" id="profiles"></div>
+    <noscript><p class="noscript">Enable JavaScript to open the interactive archive.</p></noscript>
+  </div>
+</section>
+
+<!-- whisper: one late-night line between chapters; edit or delete freely -->
+<div class="wrap whisper whisper--left"><p class="whisper__line">Some faces you forget. The servers never do.</p></div>
+
+<!-- ======================== 6. TERMINAL / #feed ======================== -->
+<section class="chapter feed" id="feed" tabindex="-1" data-live aria-labelledby="feed-title">
+  <div class="wrap">
+    <p class="label"><span class="label__txt" data-decode>LIVE FEED</span></p>
+    <h2 class="title feed__title" id="feed-title" data-split>ASK WITHOUT LOOKING AWAY.</h2>
+    <p class="feed__lede">One shortcut, from keypress to answer, with a screen share running.</p>
+    <noscript><p class="noscript">Enable JavaScript to open the interactive archive.</p></noscript>
+    <div class="grid feed__grid" id="feed-grid">
+      <div class="console" id="console">
+        <div class="console__bar"><span>NULLWARD / OVERLAY</span><span>LOCAL REPLAY</span></div>
+        <div class="console__body">
+          <!-- full transcript as static, accessible HTML (destination for #tpl-transcript) -->
+          <div class="console__static" id="feed-static"></div>
+          <!-- animated copy, aria-hidden, built by script.js from the static rows -->
+          <div class="console__live" id="feed-live" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="feed__side">
+        <div class="feed__meters">
+          <div class="strip" data-until="3">
+            <p class="strip__row"><span>CAPTURE CONTEXT</span><span class="strip__pct">100%</span></p>
+            <div class="meter" role="progressbar" aria-label="Capture context" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--v:1"><span class="meter__fill"></span></div>
+          </div>
+          <div class="strip" data-until="5">
+            <p class="strip__row"><span>RETURN SUGGESTION</span><span class="strip__pct">100%</span></p>
+            <div class="meter" role="progressbar" aria-label="Return suggestion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--v:1"><span class="meter__fill"></span></div>
+          </div>
+          <div class="strip" data-until="8">
+            <p class="strip__row"><span>STAY OFF THE SHARE</span><span class="strip__pct">100%</span></p>
+            <div class="meter" role="progressbar" aria-label="Stay off the share" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--v:1"><span class="meter__fill"></span></div>
+          </div>
+          <div class="feed__result">
+            <p class="feed__final">OFF THE SHARE.</p>
+            <button class="btn" type="button" id="replay">REPLAY SEQUENCE <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-ne"/></svg></button>
+          </div>
+        </div>
+        <div class="feed__skull">
+          <pre class="skull skull--l" id="feed-skull" aria-hidden="true">               .-------------.
+           .--'       / /     '--.
+         .'          / /          '.
+        /    .      / /        .    \
+       /    /      / /          \    \
+      |    |      / /            |    |
+      |    '.__             ____.'    |
+      |       _'--.     .--'_         |
+      |   .-'<span class="eye">######</span>\   /<span class="eye">######</span>'-.     |
+      |  /<span class="eye">#########</span>|   |<span class="eye">#########</span>\    |
+       \ \<span class="eye">########</span>/  .  \<span class="eye">########</span>/   /
+        | '------'  / \  '------'   |
+        |   .--.   /###\   .--.     |
+         \_/    \  '---'  /    \___/
+           '---. '-------' .---'
+               |.-.-.-.-.-.|
+               || | | | | ||
+               |'-'-'-'-'-'|
+                \_________/</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- whisper: one late-night line between chapters; edit or delete freely -->
+<div class="wrap whisper whisper--right"><p class="whisper__line">Lights low, signal high. We don&rsquo;t sleep, we just log off.</p></div>
+
+<!-- ===================== 7. RELEASE FACTS / #ledger ===================== -->
+<section class="ledger" id="ledger" data-live aria-labelledby="ledger-title">
+  <div class="wrap">
+    <h2 class="title" id="ledger-title">WHAT SHIPS.</h2>
+    <!-- VERSION is a placeholder: set both copies to the real release number. Digits count up on first view. -->
+    <dl class="ledger__grid">
+      <div class="ledger__cell"><dt>VERSION</dt><dd><span class="sr-only">0.1.0</span><span aria-hidden="true" data-count>0.1.0</span></dd></div>
+      <div class="ledger__cell"><dt>LICENSE</dt><dd><span class="sr-only">GPL-3.0</span><span aria-hidden="true" data-count>GPL-3.0</span></dd></div>
+      <div class="ledger__cell"><dt>PLATFORM / WINDOWS 10 (19041+) OR 11</dt><dd><span class="sr-only">Windows 10 or 11</span><span aria-hidden="true" data-count>10 / 11</span></dd></div>
+      <div class="ledger__cell"><dt>BRING YOUR OWN KEY / OPENAI · GEMINI · DEEPGRAM</dt><dd><span class="sr-only">Bring your own key</span><span aria-hidden="true" data-count>BYOK</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ======================== 8. RELEASE / #release ======================== -->
+<section class="chapter release" id="release" tabindex="-1" data-live aria-labelledby="release-title">
+  <div class="wrap">
+    <h2 class="title" id="release-title" data-split>TAKE IT.</h2>
+    <div class="grid release__grid">
+      <p class="release__lede">The source is open. Read it before you run it. Then make it yours. Dream Girl insists.</p>
+      <div class="release__panel">
+        <!-- swap both "#" hrefs for the real download and repository URLs -->
+        <div class="release__actions">
+          <a class="btn" href="#" id="download-btn" role="button" aria-controls="release-menu" aria-expanded="false">DOWNLOAD <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          <a class="btn btn--ghost" href="https://github.com/dreamrgirl/nullward" target="_blank" rel="noopener">VIEW SOURCE <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+        </div>
+
+        <!-- DROPDOWN: opens under DOWNLOAD. Three windows, then the red read-me. -->
+        <div class="release-menu" id="release-menu" aria-hidden="true">
+          <div class="release-menu__inner">
+            <p class="release-menu__label">PICK A BUILD WINDOW</p>
+            <div class="release-menu__tiers">
+              <a class="tier" href="get.html?b=24h" data-dl="dl-24h"><strong>24 HRS</strong><span>a quick sit</span></a>
+              <div class="tier tier--locked" tabindex="0" aria-disabled="true"><strong><span class="tier__lock" aria-hidden="true">&#128274;</span>3 DAYS</strong><span>the week's work</span><em class="tier__note">Coming soon. If you need it right now or something, contact me on Discord.</em></div>
+              <div class="tier tier--locked" tabindex="0" aria-disabled="true"><strong><span class="tier__lock" aria-hidden="true">&#128274;</span>7 DAYS</strong><span>the usual pick</span><em class="tier__note">Coming soon. If you need it right now or something, contact me on Discord.</em></div>
+            </div>
+            <div class="steps steps--alert" id="install-steps" tabindex="-1" aria-labelledby="install-title">
+              <p class="steps__label" id="install-title">READ THIS FIRST — IT SAVES YOU MID-CALL</p>
+              <ol class="steps__list">
+                <li><strong>Windows will grumble — that is normal.</strong> Unblocking is optional: just unzip and double-click <strong>start.vbs</strong> — it clears the "downloaded from the internet" tag itself. If SmartScreen still shows, <em>More info → Run anyway</em>; if Defender names a file, add the folder under <em>Virus &amp; threat protection → Exclusions</em>.</li><li>Unzip anywhere, then <span class="must">ALWAYS START IT WITH <strong>start.vbs</strong></span> — double-click <strong>start.vbs</strong>, never the .exe. Nothing installs, it just runs.</li>
+                <li>Click the <strong>⋯</strong> next to <strong>Smart</strong>, paste your API key, and close the panel. One key is enough.</li>
+                <li>Need to click around cue? Turn <strong>Mouse mode</strong> on with <strong>Ctrl+Alt+M</strong> — and off again when you're done.</li>
+                <li><strong>In a call, hands off the mouse.</strong> Get answers with <strong>Ctrl+Enter</strong> or <strong>Ctrl+H</strong> only — typing into cue pulls focus off the meeting window.</li>
+                <li><strong>Keep Mouse mode off while you work.</strong> cue reads what's on your screen and shows the answer — you never have to leave the meeting window.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <p class="release__note">Open source under GPL-3.0. Nothing is sent anywhere except to the AI provider you choose.</p>
+        <p class="release__stats"><span class="live-dot" aria-hidden="true"></span><span data-stat="people">—</span> PEOPLE · <span data-stat="visits">—</span> VISITS · <span data-stat="downloads">—</span> DOWNLOADS <a href="stats.html" class="release__stats-link">DETAILS →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- whisper: one late-night line between chapters; edit or delete freely -->
+<div class="wrap whisper whisper--left"><p class="whisper__line">Heartbreak compiles faster than code. Ship it anyway.</p></div>
+
+</main>
+
+<!-- ============================ 9. FOOTER ============================ -->
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p class="logo logo--static"><svg class="logo__mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span class="logo__word">NULLWARD</span></p>
+    <p class="footer__sign">Leave a gap in the record.</p>
+    <a class="footer__top" href="#top">BACK TO TOP <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+  </div>
+  <div class="wrap footer__meta">
+    <p>CREATED BY DREAM GIRL / RELEASED BY NULLWARD</p>
+    <p class="footer__contact">FOUND A BUG? WANT IN? — <a href="https://discord.com/users/906101919297200128" target="_blank" rel="noopener">MESSAGE ME ON DISCORD →</a></p>
+    <p class="footer__stats"><a href="stats.html">VISITS <span data-stat="visits">—</span> · PEOPLE <span data-stat="people">—</span> · DOWNLOADS <span data-stat="downloads">—</span></a></p>
+  </div>
+</footer>
+
+</body>
+</html>
